@@ -4,6 +4,8 @@ App para repasar euskera: palabras, frases de casos y verbos, y tablas de nor-no
 
 **App:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 
+<img src="docs/captura.png" alt="Pantalla principal de Hitzez hitz: un caserío con los juegos en las ventanas y el repaso de hoy en la puerta" width="300">
+
 ## Manuales
 
 | | Castellano | Euskara |
