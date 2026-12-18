@@ -4,8 +4,6 @@
 
 Hitzez hitz euskara errepasatzeko aplikazio bat da: hiztegia, kasuen eta aditzen esaldiak, eta nor-nori-nork taulak. Ikasleek mugikorrean edo ordenagailuan erabiltzen dute, eta hitzak behin eta berriz lantzen dituzte, barneratu arte.
 
-Aplikazioa Zarauzko AEKrekin elkarlanean egin da.
-
 **Zure lana:** astero, Google-ko orri batean hitz eta esaldi berriak idaztea. Ikasleek aplikazioa interneterekin irekitzen duten hurrengo aldian jasoko dituzte, beren mailarekin. Ez duzu aplikazioa instalatu behar, ez kontu berririk sortu.
 
 ## Orria irekitzea

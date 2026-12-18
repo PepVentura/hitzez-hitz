@@ -4,8 +4,6 @@
 
 Hitzez hitz es una app gratuita para repasar euskera: vocabulario, frases de casos y verbos, y las tablas de nor-nori-nork. Se instala desde el navegador en Android, Windows e iPhone, funciona sin conexión y no pide cuenta ni contraseña.
 
-La app se ha hecho en colaboración con AEK de Zarautz.
-
 - **Enlace de la app:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 - **Tus datos:** tus palabras y tu progreso se guardan solo en tu aparato. El móvil y el ordenador llevan cada uno su propia lista.
 - **Idioma:** los menús se ven en castellano o en euskera, con el botón **ES | EU** de arriba a la derecha.

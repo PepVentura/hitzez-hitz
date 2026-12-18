@@ -4,8 +4,6 @@
 
 Hitzez hitz euskara errepasatzeko doako aplikazioa da: hiztegia, kasuen eta aditzen esaldiak, eta nor-nori-nork taulak. Nabigatzailetik instalatzen da Androiden, Windowsen eta iPhonen, konexiorik gabe dabil, eta ez du konturik edo pasahitzik eskatzen.
 
-Aplikazioa Zarauzko AEKrekin elkarlanean egin da.
-
 - **Aplikazioaren esteka:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 - **Zure datuak:** zure hitzak eta aurrerapena zure gailuan bakarrik gordetzen dira. Mugikorrak eta ordenagailuak bakoitzak bere zerrenda dute.
 - **Hizkuntza:** menuak euskaraz edo gaztelaniaz ikus daitezke, goian eskuinean dagoen **ES | EU** botoiarekin.

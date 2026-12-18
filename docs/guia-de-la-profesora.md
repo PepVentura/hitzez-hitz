@@ -6,8 +6,6 @@ Traducción al castellano de la [guía en euskera](irakaslearen-gida.md).
 
 Hitzez hitz es una aplicación para repasar euskera: vocabulario, frases de casos y verbos, y las tablas de nor-nori-nork. El alumnado la usa en el móvil o en el ordenador, y practica las palabras una y otra vez hasta interiorizarlas.
 
-La aplicación se ha hecho en colaboración con AEK de Zarautz.
-
 **Tu tarea:** cada semana, escribir palabras y frases nuevas en una hoja de Google. El alumnado las recibirá, con su nivel, la próxima vez que abra la aplicación con internet. No tienes que instalar la aplicación ni crear ninguna cuenta nueva.
 
 ## Abrir la hoja

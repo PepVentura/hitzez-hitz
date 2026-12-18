@@ -1,6 +1,6 @@
 # Hitzez hitz
 
-App para repasar euskera: palabras, frases de casos y verbos, y tablas de nor-nori-nork. Se instala desde el navegador en Android, Windows e iPhone y funciona sin conexión. Hecha en colaboración con AEK de Zarautz.
+App para repasar euskera: palabras, frases de casos y verbos, y tablas de nor-nori-nork. Se instala desde el navegador en Android, Windows e iPhone y funciona sin conexión.
 
 **App:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 
