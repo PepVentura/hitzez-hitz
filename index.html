@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Hitzez hitz</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Repaso de vocabulario y gramática de euskera">
+<meta name="theme-color" content="#8f1f24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="config.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b9dde8,#101c2b);--ink:light-dark(#2a1513,#f6ece2);--wall:light-dark(#fffdf8,#2b2324);--red:#8f1f24;--redt:light-dark(#8f1f24,#ff9a8f);--roof:light-dark(#c65f38,#7d3a26);--pane:light-dark(#d5ecf2,#ffd98a);--grass:light-dark(#4f8a3c,#1f4128);--line:light-dark(#d9c9bd,#58494a);--soft:light-dark(#6a504b,#cdb9b0);--ok:light-dark(#2f6f24,#9bdc87)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,.w{font-family:Grenze,Georgia,serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:30px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;cursor:pointer;background:none;padding:8px 14px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:var(--wall)}
+:focus-visible{outline:3px solid light-dark(#1668a8,#8fd0ff);outline-offset:2px}
+.pri{background:var(--red);color:#fff;font-weight:700}.sec{border:2px solid var(--redt);color:var(--redt);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.in{width:100%;max-width:820px;margin:auto;padding-inline:16px}
+.soft{color:var(--soft)}label{font-weight:700;display:grid;gap:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:16px 8px}
+header h1{font-size:36px}
+nav{display:flex;gap:4px}nav button{font-weight:700;padding:8px 12px}nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+#lang{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}#lang button{border-radius:0;font-weight:700;padding:6px 11px;min-width:44px}#lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){header h1{flex:1}header nav{order:3;width:100%;justify-content:space-between;gap:0}header nav button{padding:8px 9px}}
+#note{padding-block:4px}
+main{flex:1;display:flex;flex-direction:column}
+</style>
+<header><div class="in"><h1>Hitzez hitz</h1><nav aria-label="Secciones"><button data-go="home" data-t="play">Jugar</button><button data-go="words" data-t="words">Palabras</button><button data-go="frases" data-t="fr">Frases</button><button data-go="stats" data-t="prog">Progreso</button></nav><div id="lang" role="group" aria-label="Idioma / Hizkuntza"><button data-l="es" lang="es" aria-label="Castellano">ES</button><button data-l="eu" lang="eu" aria-label="Euskara">EU</button></div></div></header>
+<div class="in" id="note" role="status">Abriendo tus palabras…</div>
+<main>
+
+<style>
+#home{flex:1;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent calc(100% - 130px),var(--grass) 0)}
+.house{width:100%;max-width:820px;margin:auto auto 0;padding:8px 12px 28px}
+.house svg{display:block;width:100%}
+.wall{margin:0 4%;background:var(--wall);border:solid var(--red);border-width:0 8px;padding:0 14px 0}
+.beam{height:9px;background:var(--red);margin:0 -14px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:18px 0}
+.win{display:grid;grid-template-columns:16px minmax(0,1fr) 16px;padding:0;border-radius:0;min-height:92px;text-align:center}
+.win i{background:repeating-linear-gradient(var(--red) 0 7px,#6f1519 7px 9px)}
+.win span{background:var(--pane);color:light-dark(#2a1513,#2a1513);border:4px solid var(--red);padding:8px 4px;display:grid;align-content:center;line-height:1.25;font-size:14px}
+.win b{font:800 22px/1.05 Grenze,Georgia,serif}
+.win:hover:not(:disabled) span{background:light-dark(#fff3cf,#fff0c8)}
+.door{display:block;width:min(100%,330px);margin:0 auto;background:var(--red);color:#fff;border-radius:170px 170px 0 0;padding:56px 40px 22px;box-shadow:0 0 0 8px light-dark(#b9aea4,#5d5556)}
+.door b{display:block;font:800 30px/1.05 Grenze,Georgia,serif}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 0}.opts label{font-size:14px}
+.lv{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}.lv button{flex:1;border:2px solid var(--line);padding:6px 4px}.lv button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(min-width:640px){.wins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:639px){.wins{gap:14px 12px;padding:14px 0}.win{min-height:80px}.win b{font-size:20px}}
+</style>
+<section id="home">
+<div class="house">
+<svg viewBox="0 0 800 150" aria-hidden="true"><path d="M32 150V128L400 14L768 128V150Z" fill="var(--wall)"/><g stroke="var(--red)" stroke-width="9" fill="none"><path d="M400 40V150M290 70V150M510 70V150M180 100V150M620 100V150M290 150L400 70L510 150"/></g><path d="M400 0L800 124V148L400 26L0 148V124Z" fill="var(--roof)"/><path d="M400 26L800 148V141L400 18L0 141V148Z" fill="#0004"/></svg>
+<div class="wall"><div class="beam"></div>
+<div class="opts"><div class="lv" id="lv" role="group" data-a="level" aria-label="Nivel"><span data-t="level">Nivel</span></div><label for="dir"><span data-t="ask">Pregunta en</span><select id="dir"><option value="mix" data-t="both">Ambos</option><option value="eu" data-t="leu">Euskera</option><option value="es" data-t="les">Castellano</option></select></label><label for="tema"><span data-t="tema">Tema</span><select id="tema"></select></label></div>
+<div class="beam"></div>
+<div class="wins" id="wins"></div>
+<button class="door" id="door"><b id="dt"></b><span id="ds"></span></button>
+</div></div></section>
+
+<style>
+.page{background:var(--wall);flex:1;padding-block:26px 50px}.page .in{display:grid;gap:20px}
+#add{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#add .full{grid-column:1/-1}
+@media(max-width:480px){#add{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.list .w{font-size:23px;font-weight:600}.list small{font-size:13.5px}.list button{padding:8px 10px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--redt)}details>div{display:grid;gap:10px}
+</style>
+<section id="words" class="page" hidden><div class="in">
+<form id="add"><h2 class="full" id="fh" data-t="newW">Apunta una palabra nueva</h2>
+<label for="feu"><span data-t="leu">Euskera</span><input id="feu" lang="eu" autocapitalize="none" autocomplete="off" spellcheck="false" required maxlength="120"></label>
+<label for="fes"><span data-t="les">Castellano</span><input id="fes" lang="es" autocapitalize="none" autocomplete="off" required maxlength="160"></label>
+<label for="ftema"><span data-t="temaO">Tema (opcional)</span><input id="ftema" list="temas" autocomplete="off" maxlength="40"><datalist id="temas"></datalist></label>
+<label for="fnota"><span data-t="notaO">Frase de ejemplo (opcional)</span><input id="fnota" autocomplete="off" maxlength="240"></label>
+<div class="set full"><b data-t="lvW">Nivel: marca uno o varios</b><div class="chips" id="flv"></div></div>
+<p class="soft full" data-t="multi">Si tiene varias traducciones, sepáralas con comas: cualquiera valdrá como respuesta.</p>
+<div class="row full"><button class="pri" id="fsave" data-t="save">Guardar palabra</button><button type="button" class="sec" id="fcancel" hidden data-t="cancel">Cancelar</button></div></form>
+<div><button class="sec" id="pack" data-t="packB">Añadir 10 palabras de mi nivel</button> <button class="sec" data-send data-t="sBtn">Enviar o recibir</button></div>
+<details><summary data-t="bulk">Añadir muchas de golpe</summary><div><label for="bulk"><span data-t="bulkL">Una por línea: euskera = castellano</span><textarea id="bulk" rows="5" placeholder="mendia = la montaña"></textarea></label><div><button class="pri" id="bulkgo" data-t="bulkgo">Añadir la lista</button></div></div></details>
+<div class="row"><h2 style="flex:1 1 180px" id="lh" data-t="yours">Tus palabras</h2><select id="sort" data-a="sort" aria-label="Ordenar" style="flex:1 1 170px;width:auto"><option value="new" data-t="sNew">Más recientes</option><option value="az" data-t="sAz">Alfabético</option><option value="weak" data-t="sWeak">Las que más fallo</option><option value="nolv" data-t="sNoLv">Sin nivel primero</option></select></div>
+<input id="q" type="search" data-p="find" placeholder="Buscar en euskera o castellano" data-a="findA" aria-label="Buscar palabra">
+<p class="soft" id="nolv" hidden></p><ul class="list" id="list"></ul></div></section>
+
+<style>
+#ff{display:grid;gap:14px}#fw button{flex:0 0 auto;font:600 20px/1.2 Grenze,Georgia,serif}.off{opacity:.5}
+</style>
+<section id="frases" class="page" hidden><div class="in">
+<form id="ff"><h2 id="ft">Escribe una frase tuya</h2>
+<label for="fq"><span data-t="fEu">Frase completa en euskera</span><input id="fq" lang="eu" autocomplete="off" spellcheck="false" required maxlength="200"></label>
+<div class="set" id="fwb" hidden><b data-t="fPick">Toca la palabra que quieres ocultar</b><div class="chips" id="fw"></div></div>
+<label for="ftr"><span data-t="fEs">Traducción al castellano</span><input id="ftr" lang="es" autocomplete="off" required maxlength="240"></label>
+<label for="fo"><span data-t="fO">Respuestas falsas, separadas por comas (opcional)</span><input id="fo" lang="eu" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="160"></label>
+<p class="soft" data-t="fOp">Pon hasta tres. Si no pones ninguna, tendrás que escribir la respuesta.</p>
+<label for="fn"><span data-t="fN">Nota o regla (opcional)</span><input id="fn" autocomplete="off" maxlength="160"></label>
+<div class="set"><b data-t="lvW">Nivel: marca uno o varios</b><div class="chips" id="flvf"></div></div>
+<div class="set"><b data-t="fK">En qué juego sale</b><div class="chips" id="fk"><button type="button" data-v="d"></button><button type="button" data-v="a"></button></div></div>
+<div class="row"><button class="pri" id="fgo">Guardar frase</button><button type="button" class="sec" id="fx" data-t="cancel" hidden>Cancelar</button></div></form>
+<h2 id="fmh"></h2><div><button class="pri" id="fplay" data-t="fPlay">Practicar solo mis frases</button> <button class="sec" data-send data-t="sBtn">Enviar o recibir</button></div><ul class="list" id="fl"></ul>
+<details><summary data-t="bulk">Añadir muchas de golpe</summary><div><label for="fb2"><span data-t="fBl">Una por línea, con la palabra oculta entre corchetes</span><textarea id="fb2" rows="5" placeholder="Nerea [eskolatik] dator. = Nerea viene de la escuela. | eskolan, eskolako"></textarea></label><p class="soft" data-t="fBp">Las respuestas falsas van detrás de una barra |. Todas irán al juego y al nivel marcados arriba.</p><div class="row"><button class="pri" id="fbgo" data-t="fBgo">Añadir las frases</button></div></div></details>
+<details id="fapp"><summary data-t="fApp">Frases de la app</summary><div><p class="soft" data-t="fAppP">Las de los niveles que tienes marcados. «Cambiar» crea tu propia versión y oculta la original.</p><ul class="list" id="fal"></ul></div></details>
+</div></section>
+
+<section id="send" class="page" hidden><div class="in">
+<h2 data-t="sT">Enviar a mis amigos</h2>
+<div class="set"><b data-t="sW">Qué envías</b><div class="chips" id="sw"><button data-v="w" data-t="words">Palabras</button><button data-v="f" data-t="fr">Frases</button></div></div>
+<div class="set"><b data-t="sR">Cuáles</b><div class="chips" id="sr"><button data-v="new" data-t="sNw">Nuevas desde el último envío</button><button data-v="week" data-t="sWk">Últimos 7 días</button><button data-v="all" data-t="sAll">Todas</button></div></div>
+<p id="sn"></p><textarea id="stx" rows="8" readonly data-a="sPrev" aria-label="Mensaje para enviar"></textarea>
+<div><button class="pri" id="sgo" data-t="sCopy">Copiar mensaje</button></div>
+<p class="soft" data-t="sHow">Pégalo en WhatsApp o donde quieras. Tus amigos lo copian entero y lo pegan aquí abajo, en su aplicación.</p>
+<h2 data-t="rT">Recibir</h2>
+<label for="rtx"><span data-t="rL">Pega aquí el mensaje completo</span><textarea id="rtx" rows="6"></textarea></label>
+<p class="soft" data-t="rH">Las palabras y frases que ya tengas se saltan. Tu progreso no cambia.</p>
+<div><button class="pri" id="rgo" data-t="rGo">Añadir a mis listas</button></div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:10px}#nbars .bar{grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center}
+.bar div{height:26px;background:light-dark(#efe4da,#3d3233)}.bar i{display:block;height:100%;background:var(--red)}#bars .bar:last-child i{background:var(--grass)}.bar b{text-align:right}
+.big{font:800 64px/1 Grenze,Georgia,serif}
+</style>
+<section id="stats" class="page" hidden><div class="in">
+<div><p class="big" id="known"></p><p id="knownt"></p></div>
+<div class="bars" id="bars"></div>
+<p class="soft" data-t="how">Cada acierto en su día sube la palabra un escalón y tarda más en volver. Si fallas, baja dos y vuelve enseguida.</p>
+<h2 data-t="gramT">Gramática por nivel</h2><p class="soft" data-t="gramP">Frases que ya llevas bien.</p><div class="bars" id="gbars"></div>
+<h2 data-t="nTab">Tablas</h2><p class="soft" data-t="nStP">Formas que ya aciertas, por grupo y tiempo.</p><div class="bars" id="nbars"></div>
+<h2 data-t="hard">Las que más se resisten</h2><ul class="list" id="hard"></ul>
+<details id="bkx"><summary data-t="backup">Copia de seguridad</summary><div><p data-t="bkP">Guarda en un solo texto tus palabras, frases, progreso y ajustes. Cópialo y guárdalo donde quieras, por ejemplo en Drive.</p>
+<div class="row"><button class="pri" id="bkcopy" data-t="bkCopy">Copiar copia completa</button><button class="sec" id="bkdown" data-t="bkDown" hidden>Descargar archivo</button></div>
+<label for="bkin"><span data-t="bkIn">Para recuperarla, pega aquí la copia completa</span><textarea id="bkin" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
+<div><button class="sec" id="bkgo" data-t="bkGo">Restaurar</button></div></div></details>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid var(--line);font-weight:700;flex:1 1 auto}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.set{display:grid;gap:6px}.set>b{font-size:14px}
+:root{--cN:light-dark(#d3ead6,#1f4429);--cI:light-dark(#fff1b8,#4d4114);--cK:light-dark(#f8cdd5,#542532);--cX:light-dark(#e3e6ee,#353a46)}
+#forms{display:grid;gap:30px}.fb{display:grid;gap:10px}.fb h3{margin:0;font-size:19px}
+.fx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}.fx span,.sg{padding:3px 8px;border-radius:6px}
+.N{background:var(--cN)}.I{background:var(--cI)}.K{background:var(--cK)}.X{background:var(--cX)}
+.ft{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}.ft th,.ft td{padding:8px 4px;text-align:center;border-radius:6px;font-size:15px;overflow-wrap:anywhere}
+.ft thead th{border:2px solid var(--line);font-size:13px}.ft thead th:first-child{width:24%}.ft th[scope=row]{font-weight:400;font-style:italic;background:var(--wall);border:1px solid var(--line)}.ft td{font-weight:700}.ft td.m{font-weight:400}
+.ex{display:flex;flex-wrap:wrap;gap:6px 14px}.ex>span{display:inline-flex;gap:1px;align-items:center}.ex em{font-style:normal;color:var(--soft);font-size:14px;margin-inline-start:4px}
+#tabs{display:grid;gap:26px}#tabs table{width:100%;border-collapse:collapse;table-layout:fixed}#tabs caption{text-align:left;font-weight:700;padding-bottom:6px}
+#tabs th,#tabs td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left;overflow-wrap:anywhere}#tabs thead th{border-bottom:3px solid var(--red)}#tabs th{font-size:14px}#tabs td{font-size:16px}
+#tabs .k{color:var(--ok);font-weight:700}#tabs .f{color:var(--redt);text-decoration:underline wavy 1px}
+</style>
+<section id="nnn" class="page" hidden><div class="in">
+<h2>Nor, nori, nork</h2>
+<div class="set"><b data-t="nSys">Qué quieres practicar</b><div class="chips" id="nsys"><button data-v="nk">Nor-nork</button><button data-v="ni">Nor-nori</button><button data-v="nnn">Nor-nori-nork</button></div></div>
+<div class="set"><b data-t="nTen">Tiempo</b><div class="chips" id="nten"><button data-v="p" data-t="pres">Presente</button><button data-v="i" data-t="past">Pasado</button></div></div>
+<div class="set"><b data-t="nMode">Cómo respondes</b><div class="chips" id="nmode"><button data-v="c" data-t="mC">Elijo entre cuatro</button><button data-v="w" data-t="mW">Escribo la forma</button></div></div>
+<div class="chips" id="nper"><button data-v="1" data-t="nPer">Incluir nau, zaitut, gaitu…</button></div>
+<button class="pri" id="ngo" style="background:var(--ink);color:var(--bg);min-height:56px;font-size:18px" data-t="nGo">Practicar 10 frases</button>
+<p class="soft" id="ncount"></p>
+<h2 data-t="nHow">Cómo se forman</h2><p class="soft" data-t="nHowP">Cada forma se arma con piezas: en verde la de NOR, en amarillo la de NORI y en rosa la de NORK.</p><div id="forms"></div>
+<h2 data-t="nTab">Tablas</h2><p class="soft" data-t="nTabP">En verde, las que ya aciertas. Subrayadas, las que has fallado.</p>
+<label for="nori" id="noril"><span data-t="nNori">NORI: a quién</span><select id="nori"><option value="0">niri</option><option value="1">hari</option><option value="2">guri</option><option value="3">zuri</option><option value="4">zuei</option><option value="5">haiei</option></select></label>
+<div id="tabs"></div></div></section>
+
+<style>
+#play .in{max-width:620px;gap:16px}
+.prog{height:10px;background:light-dark(#efe4da,#3d3233)}.prog i{display:block;height:100%;background:var(--red);transition:width .2s}
+.card{width:100%;min-height:190px;display:grid;place-content:center;gap:8px;text-align:center;background:light-dark(#f6e9dc,#3a2e2e);border:4px solid var(--red);border-radius:0;padding:20px 14px;overflow-wrap:anywhere}
+.card .w{font-size:clamp(34px,9vw,52px)}.card .sen{font-size:clamp(27px,7vw,38px);line-height:1.2}
+.ans{display:grid;gap:10px}.ans button{border:2px solid var(--line);font-size:18px;padding:12px;overflow-wrap:anywhere;background:var(--wall)}.ans button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two>div{display:grid;gap:10px;align-content:start}
+button.good{border-color:var(--ok)!important;color:var(--ok);font-weight:700;opacity:1}button.bad{border-color:var(--redt)!important;color:var(--redt);text-decoration:line-through;opacity:1}
+button.on{background:var(--red);color:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px}.tiles button{min-width:46px;border:2px solid var(--line);font:600 24px/1 Grenze,Georgia,serif;padding:6px 10px}
+.tiles.out{border-bottom:3px solid var(--redt);padding-bottom:8px}
+#fb{display:grid;gap:10px}#fb strong{font-size:20px}
+</style>
+<section id="play" class="page" hidden><div class="in">
+<div class="row"><span id="pn" style="flex:1"></span><button class="sec" id="quit" data-t="quit">Salir</button></div>
+<div class="prog"><i id="pb"></i></div><div id="stage" style="display:grid;gap:16px"></div><div id="fb" aria-live="polite"></div></div></section>
+</main>
+<style>#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:52px;z-index:9}#toast span{flex:1}#toast button{font-weight:700;text-decoration:underline}</style>
+<div id="toast" role="status" hidden><span></span><button hidden data-t="undo">Deshacer</button></div>
+
+<script>
+{
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TX={
+es:{play:'Jugar',words:'Palabras',prog:'Progreso',ask:'Pregunta en',tema:'Tema',both:'Ambos',leu:'Euskera',les:'Castellano',all:'Todos',newW:'Apunta una palabra nueva',fixW:'Corrige la palabra',temaO:'Tema (opcional)',notaO:'Frase de ejemplo (opcional)',multi:'Si tiene varias traducciones, sepáralas con comas: cualquiera valdrá como respuesta.',save:'Guardar palabra',saveC:'Guardar cambios',cancel:'Cancelar',bulk:'Añadir muchas de golpe',bulkL:'Una por línea: euskera = castellano. Irán al nivel marcado arriba',bulkgo:'Añadir la lista',yours:'Tus palabras',yoursN:n=>n===1?'Tu palabra':`Tus ${n} palabras`,sort:'Ordenar',sNew:'Más recientes',sAz:'Alfabético',sWeak:'Las que más fallo',find:'Buscar en euskera o castellano',findA:'Buscar palabra',how:'Cada acierto en su día sube la palabra un escalón y tarda más en volver. Si fallas, baja dos y vuelve enseguida.',hard:'Las que más se resisten',noHard:'Todavía no hay fallos que repasar.',backup:'Copia de seguridad',bkP:'Guarda en un solo texto tus palabras, frases, progreso y ajustes. Cópialo y guárdalo donde quieras, por ejemplo en Drive.',bkCopy:'Copiar copia completa',bkDown:'Descargar archivo',bkIn:'Para recuperarla, pega aquí la copia completa',bkGo:'Restaurar',bkOk:'Copia completa copiada',bkBad:'Ese texto no es una copia completa de Hitzez hitz',bkRes:(w,f)=>`Restauradas ${w} ${w===1?'palabra':'palabras'} y ${f} ${f===1?'frase':'frases'}, con su progreso`,bkOld:'Hace más de dos semanas que no haces una copia de seguridad. La tienes en Progreso.',backupP:'Copia tu lista y guárdala donde quieras. Para recuperarla, pégala en «Enviar o recibir».',yourList:'Tu lista',copy:'Copiar lista',copied:'Lista copiada',copyX:'Selecciona el texto y cópialo',quit:'Salir',undo:'Deshacer',
+names:['Nueva','Primer acierto','Empieza a sonar','Casi la tienes','Muy bien','Interiorizada'],g:{flash:['Tarjetas','Piensa y gira'],choice:['Elige','Una de cuatro'],pairs:['Parejas','Une cada una'],type:['Escribe','De memoria'],letters:['Letras','Ordénalas'],dekl:['Casos','Declinación'],adi:['Verbos','Completa la frase'],nnn:['Tablas','Nor-nori-nork']},fr:'Frases',shT:'Compartidas',shNew:n=>n===1?'Tienes 1 palabra nueva compartida':`Tienes ${n} palabras nuevas compartidas`,sBtn:'Enviar o recibir',sT:'Enviar a mis amigos',sW:'Qué envías',sR:'Cuáles',sNw:'Nuevas desde el último envío',sWk:'Últimos 7 días',sAll:'Todas',sPrev:'Mensaje para enviar',sCopy:'Copiar mensaje',sHow:'Pégalo en WhatsApp o donde quieras. Tus amigos lo copian entero y lo pegan aquí abajo, en su aplicación.',sN:(w,f)=>w+f?`${w} ${w===1?'palabra':'palabras'} y ${f} ${f===1?'frase':'frases'}`:'No hay nada nuevo que enviar.',sDone:'Copiado y marcado como enviado',rT:'Recibir',rL:'Pega aquí el mensaje completo',rH:'Las palabras y frases que ya tengas se saltan. Tu progreso no cambia.',rGo:'Añadir a mis listas',rNo:'No he encontrado palabras ni frases en ese texto.',rep:n=>n===1?'1 ya la tenías':`${n} ya las tenías`,rBad:n=>n===1?'1 línea sin entender':`${n} líneas sin entender`,rAdd:(w,f)=>[w||!f?`${w} ${w===1?'palabra':'palabras'}`:'',f?`${f} ${f===1?'frase':'frases'}`:''].filter(Boolean).join(' y ')+' añadidas',fNew:'Escribe una frase tuya',fEd:'Cambia la frase',fEu:'Frase completa en euskera',fPick:'Toca la palabra que quieres ocultar',fEs:'Traducción al castellano',fO:'Respuestas falsas, separadas por comas (opcional)',fOp:'Pon hasta tres. Si no pones ninguna, tendrás que escribir la respuesta.',fN:'Nota o regla (opcional)',fK:'En qué juego sale',fSave:'Guardar frase',fMine:n=>n?`Mis frases (${n})`:'Mis frases',fNone:'Aún no has escrito ninguna.',fPlay:'Practicar solo mis frases',fBl:'Una por línea, con la palabra oculta entre corchetes',fBp:'Las respuestas falsas van detrás de una barra |. Todas irán al juego y al nivel marcados arriba.',fBgo:'Añadir las frases',fApp:'Frases de la app',fAppP:'Las de los niveles que tienes marcados. «Cambiar» crea tu propia versión y oculta la original.',fHide:'Ocultar',fShow:'Mostrar',fCh:'Cambiar',fNeed:'Toca la palabra que quieres ocultar.',fOk:'Frase guardada',fDel:'Frase borrada',fFmt:'Escribe cada línea así: frase con [palabra] = traducción',fEmpty:'No quedan frases visibles en este juego. Puedes mostrarlas en Frases.',nSys:'Qué quieres practicar',nTen:'Tiempo',pres:'Presente',past:'Pasado',nMode:'Cómo respondes',mC:'Elijo entre cuatro',mW:'Escribo la forma',nPer:'Incluir nau, zaitut, gaitu…',nGo:'Practicar 10 frases',nTab:'Tablas',nHow:'Cómo se forman',nHowP:'Cada forma se arma con piezas: en verde la de NOR, en amarillo la de NORI y en rosa la de NORK.',nPer2:'Persona',nEx:'Ejemplos',hiN:'Hi (hika): -k para un hombre, -n para una mujer. La app no lo practica.',nStP:'Formas que ya aciertas, por grupo y tiempo.',nTabP:'En verde, las que ya aciertas. Subrayadas, las que has fallado.',nNori:'NORI: a quién',nCount:(a,b)=>`Llevas bien ${a} de las ${b} formas elegidas.`,level:'Nivel',packB:'Añadir 10 palabras de mi nivel',packNo:'Ya tienes todas las palabras de tu nivel. Marca otro para añadir más.',fill:'Completa la frase',gramT:'Gramática por nivel',gramP:'Frases que ya llevas bien.',need:n=>`Necesita ${n} palabras`,
+wait:'Un momento…',first:'Apunta tu primera palabra',firstS:'Después podrás jugar con ella',today:'Repaso de hoy',todayN:n=>n===1?'1 palabra pendiente':`${n} palabras pendientes`,done:'Hoy ya está todo',doneS:'Elige un juego para practicar más',
+score:(a,b)=>`${a} ${a===1?'acierto':'aciertos'}, ${b} ${b===1?'fallo':'fallos'}`,hear:'Oír',edit:'Editar',del:'Borrar',noMatch:'Ninguna palabra coincide.',empty:'Aún no hay ninguna. Puedes empezar con diez palabras de tu nivel para probar los juegos.',ex:'Añadir 10 palabras',lvW:'Nivel: marca uno o varios',lvNeed:'Marca al menos un nivel',noLvT:'Sin nivel',sNoLv:'Sin nivel primero',noLv:n=>`${n} ${n===1?'palabra no tiene nivel y sale':'palabras no tienen nivel y salen'} con cualquier nivel. Pulsa «Editar» para clasificarlas.`,known:(k,n)=>`${k===1?'palabra interiorizada':'palabras interiorizadas'} de ${n}`,
+of:(a,b)=>`${a} de ${b}`,flip:'Toca para ver la respuesta',no:'No la sabía',yes:'La sabía',how2:l=>`¿Cómo se dice en ${l==='eu'?'euskera':'castellano'}?`,write:l=>`Escríbela en ${l==='eu'?'euskera':'castellano'}`,ans:'Tu respuesta',check:'Comprobar',order:'Ordena las letras en euskera',good:'¡Oso ondo! Muy bien',bad:'Todavía no',next:'Siguiente',accept:'Darla por buena',join:'Une cada palabra con su traducción',firstTry:(a,b)=>`${a} de ${b} a la primera`,insist:'Para insistir',redo:'Repetir las falladas',more:'Otra ronda',back:'Volver',
+full:'No cabe ninguna palabra más.',noSave:'No se ha podido guardar. Comprueba la conexión.',deleted:w=>`«${w}» borrada`,saved:w=>`«${w}» guardada`,added:(n,r)=>`${n} ${n===1?'palabra añadida':'palabras añadidas'}${r?`, ${r} ya ${r===1?'estaba':'estaban'}`:''}`,hold:'Espera un momento, se están abriendo tus palabras.',dup:(a,b)=>`Ya tienes «${a}» = ${b}`,format:'Escribe cada línea así: euskera = castellano',
+opening:'Abriendo tus palabras…',local:'Tus palabras y tu progreso se guardan solo en este aparato y navegador.',slow:'Está tardando más de lo normal. Revisa la conexión; sigo intentándolo.',lost:'Se ha perdido la conexión con tus palabras. Cierra la aplicación y vuelve a abrirla.'},
+eu:{play:'Jolastu',words:'Hitzak',prog:'Aurrerapena',ask:'Galdera',tema:'Gaia',both:'Biak',leu:'Euskara',les:'Gaztelania',all:'Denak',newW:'Idatzi hitz berri bat',fixW:'Zuzendu hitza',temaO:'Gaia (aukerakoa)',notaO:'Adibide-esaldia (aukerakoa)',multi:'Itzulpen bat baino gehiago badu, bereizi komaz: edozein onartuko da erantzun gisa.',save:'Gorde hitza',saveC:'Gorde aldaketak',cancel:'Utzi',bulk:'Gehitu asko batera',bulkL:'Lerro bakoitzean bat: euskara = gaztelania. Goian markatutako mailara joango dira',bulkgo:'Gehitu zerrenda',yours:'Zure hitzak',yoursN:n=>n===1?'Zure hitza':`Zure ${n} hitzak`,sort:'Ordenatu',sNew:'Berrienak',sAz:'Alfabetikoki',sWeak:'Huts gehien dituztenak',find:'Bilatu euskaraz edo gaztelaniaz',findA:'Bilatu hitza',how:'Dagokion egunean asmatzen duzun bakoitzean, hitzak maila bat igotzen du eta beranduago itzultzen da. Huts eginez gero, bi maila jaisten ditu eta berehala itzultzen da.',hard:'Gehien kostatzen zaizkizunak',noHard:'Oraindik ez dago errepasatzeko hutsik.',backup:'Segurtasun-kopia',bkP:'Zure hitzak, esaldiak, aurrerapena eta ezarpenak testu bakar batean gordetzen dira. Kopiatu eta gorde nahi duzun lekuan, adibidez Driven.',bkCopy:'Kopiatu kopia osoa',bkDown:'Deskargatu fitxategia',bkIn:'Berreskuratzeko, itsatsi hemen kopia osoa',bkGo:'Berrezarri',bkOk:'Kopia osoa kopiatuta',bkBad:'Testu hori ez da Hitzez hitz-en kopia osoa',bkRes:(w,f)=>`${w} hitz eta ${f} esaldi berreskuratuta, beren aurrerapenarekin`,bkOld:'Bi aste baino gehiago dira segurtasun-kopiarik egin ez duzula. Aurrerapena atalean duzu.',backupP:'Kopiatu zerrenda eta gorde nahi duzun lekuan. Berreskuratzeko, itsatsi «Bidali edo jaso» atalean.',yourList:'Zure zerrenda',copy:'Kopiatu zerrenda',copied:'Zerrenda kopiatuta',copyX:'Hautatu testua eta kopiatu',quit:'Irten',undo:'Desegin',
+names:['Berria','Lehen asmatzea','Ezagun egiten zait','Ia-ia','Oso ondo','Barneratuta'],g:{flash:['Kartak','Pentsatu eta biratu'],choice:['Aukeratu','Lautik bat'],pairs:['Bikoteak','Lotu hitzak'],type:['Idatzi','Buruz'],letters:['Letrak','Ordenatu'],dekl:['Kasuak','Deklinabidea'],adi:['Aditzak','Osatu esaldia'],nnn:['Taulak','Nor-nori-nork']},fr:'Esaldiak',shT:'Partekatuak',shNew:n=>n===1?'Partekatutako hitz berri bat duzu':`Partekatutako ${n} hitz berri dituzu`,sBtn:'Bidali edo jaso',sT:'Bidali lagunei',sW:'Zer bidali',sR:'Zeintzuk',sNw:'Azken bidalketatik berriak',sWk:'Azken 7 egunak',sAll:'Denak',sPrev:'Bidaltzeko mezua',sCopy:'Kopiatu mezua',sHow:'Itsatsi WhatsAppen edo nahi duzun lekuan. Zure lagunek mezu osoa kopiatu eta hemen behean itsatsi behar dute, beren aplikazioan.',sN:(w,f)=>w+f?`${w} hitz eta ${f} esaldi`:'Ez dago ezer berririk bidaltzeko.',sDone:'Kopiatuta eta bidalitzat markatuta',rT:'Jaso',rL:'Itsatsi hemen mezu osoa',rH:'Lehendik dituzun hitzak eta esaldiak ez dira errepikatuko. Zure aurrerapena ez da aldatuko.',rGo:'Gehitu nire zerrendetara',rNo:'Ez dut hitzik edo esaldirik aurkitu testu horretan.',rep:n=>`${n} lehendik ${n===1?'zenuen':'zenituen'}`,rBad:n=>`${n} lerro ulertu gabe`,rAdd:(w,f)=>[w||!f?`${w} hitz`:'',f?`${f} esaldi`:''].filter(Boolean).join(' eta ')+' gehituta',fNew:'Idatzi zure esaldi bat',fEd:'Aldatu esaldia',fEu:'Esaldi osoa euskaraz',fPick:'Ukitu ezkutatu nahi duzun hitza',fEs:'Gaztelaniazko itzulpena',fO:'Erantzun okerrak, komaz bereizita (aukerakoa)',fOp:'Gehienez hiru. Bat ere jartzen ez baduzu, erantzuna idatzi beharko duzu.',fN:'Oharra edo araua (aukerakoa)',fK:'Zein jokotan agertuko da?',fSave:'Gorde esaldia',fMine:n=>n?`Nire esaldiak (${n})`:'Nire esaldiak',fNone:'Oraindik ez duzu bat ere idatzi.',fPlay:'Landu nire esaldiak bakarrik',fBl:'Lerro bakoitzean bat, ezkutuko hitza kortxeteen artean',fBp:'Erantzun okerrak | marraren ondoren doaz. Denak goian markatutako joko eta mailara joango dira.',fBgo:'Gehitu esaldiak',fApp:'Aplikazioaren esaldiak',fAppP:'Markatuta dituzun mailetakoak. «Aldatu» sakatuta, zure bertsioa sortzen da eta jatorrizkoa ezkutatzen da.',fHide:'Ezkutatu',fShow:'Erakutsi',fCh:'Aldatu',fNeed:'Ukitu ezkutatu nahi duzun hitza.',fOk:'Esaldia gordeta',fDel:'Esaldia ezabatuta',fFmt:'Idatzi lerro bakoitza honela: esaldia [hitza] barruan = itzulpena',fEmpty:'Joko honetan ez dago esaldirik ikusgai. Esaldiak atalean erakuts ditzakezu.',nSys:'Zer landu nahi duzu?',nTen:'Aldia',pres:'Orainaldia',past:'Iragana',nMode:'Nola erantzun',mC:'Lautik bat aukeratu',mW:'Forma idatzi',nPer:'Sartu nau, zaitut, gaitu…',nGo:'Landu 10 esaldi',nTab:'Taulak',nHow:'Nola osatzen dira',nHowP:'Forma bakoitza piezaz osatzen da: berdez NOR, horiz NORI eta arrosaz NORK.',nPer2:'Pertsona',nEx:'Adibideak',hiN:'Hi (hika): -k gizonezkoari, -n emakumezkoari. Aplikazioak ez du lantzen.',nStP:'Asmatzen dituzun formak, sailka eta aldika.',nTabP:'Berdez, asmatzen dituzunak. Azpimarratuta, huts egin dituzunak.',nNori:'NORI',nCount:(a,b)=>`Aukeratutako formetatik ondo daramatzazu: ${a} / ${b}`,level:'Maila',packB:'Gehitu nire mailako 10 hitz',packNo:'Zure mailako hitz guztiak dituzu. Markatu beste maila bat gehiago gehitzeko.',fill:'Osatu esaldia',gramT:'Gramatika, mailaka',gramP:'Ondo daramatzazun esaldiak.',need:n=>`${n} hitz behar ditu`,
+wait:'Une bat…',first:'Idatzi zure lehen hitza',firstS:'Gero harekin jolastuko duzu',today:'Gaurko errepasoa',todayN:n=>n===1?'Hitz bat zain':`${n} hitz zain`,done:'Gaurkoa eginda',doneS:'Aukeratu joko bat gehiago lantzeko',
+score:(a,b)=>`${a} asmatuta, ${b} huts`,hear:'Entzun',edit:'Editatu',del:'Ezabatu',noMatch:'Ez dago bat datorren hitzik.',empty:'Oraindik ez dago bat ere. Zure mailako hamar hitzekin has zaitezke, jokoak probatzeko.',ex:'Gehitu 10 hitz',lvW:'Maila: markatu bat edo gehiago',lvNeed:'Markatu maila bat gutxienez',noLvT:'Mailarik gabe',sNoLv:'Mailarik gabekoak lehenik',noLv:n=>`${n===1?'Hitz batek ez du mailarik':n+' hitzek ez dute mailarik'}, eta edozein mailarekin agertzen ${n===1?'da':'dira'}. Sakatu «Editatu» sailkatzeko.`,known:(k,n)=>`hitz barneratuta · guztira ${n}`,
+of:(a,b)=>`${a} / ${b}`,flip:'Ukitu erantzuna ikusteko',no:'Ez nekien',yes:'Banekien',how2:l=>`Nola esaten da ${l==='eu'?'euskaraz':'gaztelaniaz'}?`,write:l=>`Idatzi ${l==='eu'?'euskaraz':'gaztelaniaz'}`,ans:'Zure erantzuna',check:'Egiaztatu',order:'Ordenatu letrak euskaraz',good:'Oso ondo!',bad:'Oraindik ez',next:'Hurrengoa',accept:'Ontzat eman',join:'Lotu hitz bakoitza bere itzulpenarekin',firstTry:(a,b)=>`Lehenengoan asmatuta: ${a} / ${b}`,insist:'Berriro lantzeko',redo:'Errepikatu huts egindakoak',more:'Beste txanda bat',back:'Itzuli',
+full:'Ez da hitz gehiago sartzen.',noSave:'Ezin izan da gorde. Egiaztatu konexioa.',deleted:w=>`«${w}» ezabatuta`,saved:w=>`«${w}» gordeta`,added:(n,r)=>`${n===1?'Hitz bat':n+' hitz'} gehituta${r?`, ${r} lehendik ${r===1?'zegoen':'zeuden'}`:''}`,hold:'Itxaron pixka bat, zure hitzak irekitzen ari dira.',dup:(a,b)=>`Lehendik duzu: «${a}» = ${b}`,format:'Idatzi lerro bakoitza honela: euskara = gaztelania',
+opening:'Zure hitzak irekitzen…',local:'Zure hitzak eta aurrerapena gailu eta nabigatzaile honetan bakarrik gordetzen dira.',slow:'Ohi baino gehiago kostatzen ari da. Egiaztatu konexioa; saiatzen jarraituko dut.',lost:'Zure hitzekiko konexioa galdu da. Itxi aplikazioa eta ireki berriro.'}};
+let LG='es',noteK='opening';
+const tr=(k,...a)=>{const v=TX[LG][k];return typeof v==='function'?v(...a):v};
+const IV=[0,1,3,7,16,35],GAMES=[['flash',1],['choice',4],['pairs',3],['type',1],['letters',1],['dekl',0],['adi',0],['nnn',0]];
+const LEVELS=['A1','A2','B1','B2'];
+/* Palabras que reciben solas las personas invitadas. Añadir siempre al final, una por línea: euskera=castellano */
+const SHARED=`ugari=numeroso|B1
+eragiten=afectar|A2 B1
+ezinbestekoak=imprescindible|B1
+antolatzea=organizar|A2 B1
+etengabe=ininterrumpido, constante|B1
+oreka=equilibrio|B1
+esanahi=significado|B1
+erritu=ritual|B1
+keinu=gesto|B1
+derrigorrez=necesariamente|B1`;
+const PACK={
+A1:`etxea=la casa;ura=el agua;ogia=el pan;mendia=la montaña;itsasoa=el mar;liburua=el libro;eguna=el día;gaua=la noche;lana=el trabajo;laguna=el amigo, la amiga;jan=comer;ikasi=aprender;kalea=la calle;atea=la puerta;eskola=la escuela;familia=la familia;etorri=venir;joan=ir;edan=beber;ikusi=ver;handi=grande;txiki=pequeño, pequeña;berri=nuevo, nueva;hotz=frío, fría`,
+A2:`bidaia=el viaje;eguraldia=el tiempo, el clima;gosaria=el desayuno;bazkaria=la comida, el almuerzo;afaria=la cena;osasuna=la salud;sendagilea=el médico, la médica;auzoa=el barrio;arropa=la ropa;erosi=comprar;saldu=vender;galdu=perder;aurkitu=encontrar;ahaztu=olvidar;gogoratu=recordar;prestatu=preparar;garbitu=limpiar;nekatuta=cansado, cansada;merke=barato, barata;garesti=caro, cara;azkar=rápido, deprisa;beranduago=más tarde;askotan=a menudo, muchas veces;inoiz ez=nunca`,
+B1:`erabakia=la decisión;iritzia=la opinión;aukera=la oportunidad, la opción;arazoa=el problema;konponbidea=la solución;ingurumena=el medio ambiente;gizartea=la sociedad;esperientzia=la experiencia;helburua=el objetivo;arrazoia=la razón, el motivo;harremana=la relación;ohitura=la costumbre;lortu=conseguir;saiatu=intentar;proposatu=proponer;adostu=acordar;eztabaidatu=discutir, debatir;hobetu=mejorar;aldatu=cambiar;gomendatu=recomendar;hala ere=sin embargo, aun así;gainera=además;beraz=por lo tanto, así que;bitartean=mientras tanto, mientras`,
+B2:`garapena=el desarrollo;ondorioa=la consecuencia, la conclusión;eragina=la influencia, el efecto;ikuspegia=el punto de vista, la perspectiva;eskubidea=el derecho;betebeharra=la obligación, el deber;jarrera=la actitud;erronka=el reto, el desafío;joera=la tendencia;baliabidea=el recurso;ezaugarria=la característica;azpiegitura=la infraestructura;bultzatu=impulsar;bermatu=garantizar;salatu=denunciar;eragotzi=impedir;ziurtatu=asegurar, certificar;aztertu=analizar, examinar;hala eta guztiz ere=no obstante, a pesar de todo;izan ere=de hecho, en efecto;dena den=de todos modos, en cualquier caso;alegia=es decir, o sea;ezinbesteko=imprescindible;eraginkor=eficaz, eficiente`};
+const RULE={non:['NON: dónde (-n)','NON: lekua (-n)'],nora:['NORA: a dónde (-ra)','NORA: helmuga (-ra)'],nondik:['NONDIK: de dónde (-tik)','NONDIK: abiapuntua (-tik)'],nongo:['NONGO: de qué lugar (-ko)','NONGO: zein lekutakoa (-ko)'],noraino:['NORAINO: hasta dónde (-raino)','NORAINO: muga (-raino)'],norantz:['NORANTZ: hacia dónde (-rantz)','NORANTZ: norabidea (-rantz)'],noizko:['NOIZKO: para cuándo (-rako)','NOIZKO: epea (-rako)'],
+nor:['NOR: sin marca de caso','NOR: kasu-markarik gabe'],nork:['NORK: quien hace la acción (-k)','NORK: ekintzaren egilea (-k)'],nori:['NORI: a quién (-i)','NORI: hartzailea (-i)'],noren:['NOREN: de quién (-ren)','NOREN: jabea (-ren)'],norekin:['NOREKIN: con quién (-rekin)','NOREKIN: laguna (-rekin)'],norentzat:['NORENTZAT: para quién (-rentzat)','NORENTZAT: onuraduna (-rentzat)'],norengana:['NORENGANA: hacia una persona (-rengana)','NORENGANA: pertsona bat helmuga (-rengana)'],norengandik:['NORENGANDIK: de una persona (-rengandik)','NORENGANDIK: pertsona bat abiapuntu (-rengandik)'],norengatik:['NORENGATIK: por qué causa (-rengatik)','NORENGATIK: arrazoia (-rengatik)'],zerez:['ZEREZ, ZERTAZ: medio, modo o tema (-z)','ZEREZ, ZERTAZ: bidea, modua edo gaia (-z)'],part:['Partitivo (-rik): en negaciones, con «gabe» y en superlativos','Partitiboa (-rik): ezezkoetan, «gabe»rekin eta superlatiboetan'],zenb:['Tras un número, la palabra va sin artículo','Zenbakiaren ondoren, artikulurik gabe'],post:['Postposición: pide un caso fijo delante','Postposizioa: kasu jakin bat eskatzen du'],mend:['Oración subordinada','Mendeko perpausa'],
+vn:['Auxiliar NOR (izan)','NOR saila (izan)'],vnk:['NOR-NORK (ukan): alguien hace algo','NOR-NORK saila (ukan)'],vni:['NOR-NORI: algo a alguien (gustatu…)','NOR-NORI saila (gustatu…)'],vnnk:['NOR-NORI-NORK: alguien hace algo a alguien','NOR-NORI-NORK saila'],trin:['Verbo sintético: se conjuga sin auxiliar','Aditz trinkoa: laguntzailerik gabe'],bald:['Condicional: ba- … -ke','Baldintza: ba- … -ke'],ahal:['Potencial: poder hacer algo','Ahalera'],agin:['Imperativo','Agintera'],subj:['Subjuntivo: deseo, finalidad o mandato','Subjuntiboa: nahia, helburua edo agindua']};
+/* frase con ___ | respuesta | otras opciones | traducción | regla. Añadir siempre al final: la posición identifica el progreso guardado */
+const GSRC={
+dA1:`Ni ___ bizi naiz.|Donostian|Donostiara,Donostiatik,Donostiako|Vivo en Donostia.|non
+Gaur ___ noa.|lanera|lanean,lanetik,laneko|Hoy voy al trabajo.|nora
+Nerea ___ dator.|eskolatik|eskolan,eskolako,eskolaren|Nerea viene de la escuela.|nondik
+Hau ___ etxea da.|Mikelen|Mikeli,Mikelek,Mikelekin|Esta es la casa de Mikel.|noren
+___ kafea edan du.|Anek|Ane,Aneri,Anerekin|Ane ha bebido café.|nork
+Parkean ___ nago.|lagunekin|lagunei,lagunek,lagunen|Estoy en el parque con los amigos.|norekin
+___ ogia erosi dut.|Nik|Ni,Niri,Nirekin|Yo he comprado pan.|nork
+Liburua mahai ___ dago.|gainean|gainera,gainetik,gaineko|El libro está encima de la mesa.|non
+Bi ___ nahi ditut, mesedez.|kafe|kafea,kafeek,kafeen|Quiero dos cafés, por favor.|zenb
+___ gazta gustatzen zait.|Niri|Nik,Ni,Nire|A mí me gusta el queso.|nori
+___ etorri naiz.|Trenez|Trena,Trenari,Trenak|He venido en tren.|zerez
+___ aita irakaslea da.|Nire|Nik,Niri,Ni|Mi padre es profesor.|noren`,
+dA2:`___ oparia erosi diot.|Amari|Ama,Amak,Amarengana|Le he comprado un regalo a mi madre.|nori
+Gutun hau ___ da.|zuretzat|zurekin,zuregana,zuri|Esta carta es para ti.|norentzat
+Bihar ___ joango gara.|osabarengana|osabara,osabari,osabaren|Mañana iremos donde el tío.|norengana
+___ ez dute etorri nahi.|Umeek|Umeak,Umeei,Umeen|Los niños no quieren venir.|nork
+___ galdetu diot.|Irakasleari|Irakaslea,Irakasleak,Irakasleei|Le he preguntado al profesor.|nori
+Bilboko ___ ikusi dut.|museoa|museoak,museoari,museoan|He visto el museo de Bilbao.|nor
+___ babarrunak oso onak dira.|Tolosako|Tolosan,Tolosatik,Tolosara|Las alubias de Tolosa son muy buenas.|nongo
+___ erosketak egin ditugu.|Merkatuan|Merkatura,Merkatuko,Merkatuaren|Hemos hecho la compra en el mercado.|non
+Nire ___ autoa gorria da.|lagunaren|lagunak,lagunari,lagunarekin|El coche de mi amigo es rojo.|noren
+Mendira ___ joan gara.|oinez|oina,oinak,oinetan|Hemos ido al monte a pie.|zerez
+Aitak ___ hitz egin du.|medikuarekin|medikua,medikuak,medikuaren|Mi padre ha hablado con el médico.|norekin
+___ futbolean jokatu dugu.|Guk|Gu,Guri,Gure|Nosotros hemos jugado al fútbol.|nork`,
+dB1:`Ez dakit ezer ___.|horretaz|horrek,horri,horrekin|No sé nada de eso.|zerez
+Lana ___ amaitu behar dugu.|ostiralerako|ostiralean,ostiraletik,ostiraleko|Tenemos que terminar el trabajo para el viernes.|noizko
+___ ez gara mendira joan.|Euriarengatik|Euriarentzat,Euriarekin,Euriaren|No hemos ido al monte por la lluvia.|norengatik
+___ joan gara oinez.|Hondartzaraino|Hondartzara,Hondartzan,Hondartzako|Hemos ido a pie hasta la playa.|noraino
+___ abiatu ziren.|Etxerantz|Etxean,Etxeko,Etxeraino|Salieron hacia casa.|norantz
+___ gabe etorri naiz.|Dirurik|Diruari,Diruak,Diruan|He venido sin dinero.|part
+Ez dago ___ hozkailuan.|esnerik|esneak,esneari,esneaz|No hay leche en la nevera.|part
+___ proposamena gustatu zait.|Gazteen|Gazteek,Gazteei,Gazteekin|Me ha gustado la propuesta de los jóvenes.|noren
+___ jaso dut mezua.|Zuzendariarengandik|Zuzendariarengana,Zuzendariarentzat,Zuzendariari|He recibido el mensaje de la directora.|norengandik
+Herri ___ bizi zen.|hartan|hura,hari,harekin|Vivía en aquel pueblo.|non
+Ikasle ___ azterketa gainditu dute.|horiek|horiei,horien,horiekin|Esos alumnos han aprobado el examen.|nork
+Zure ___ esker lortu dugu.|laguntzari|laguntza,laguntzak,laguntzaren|Lo hemos logrado gracias a tu ayuda.|post`,
+dB2:`Erabakia ___ hartu zuten.|adostasunez|adostasuna,adostasunari,adostasuneko|Tomaron la decisión por consenso.|zerez
+___ arabera, prezioek gora egingo dute.|Adituen|Adituei,Adituek,Adituekin|Según los expertos, los precios subirán.|post
+Euria egin ___, kanpoan jan genuen.|arren|ezean,ondoren,aurretik|Aunque llovió, comimos fuera.|mend
+Etxera ___ bezain laster deituko dizut.|iritsi|iristen,iristeko,iritsiko|En cuanto llegue a casa te llamaré.|mend
+Zu ___ ez nuke lortuko.|gabe|gabeko,ordez,alde|Sin ti no lo conseguiría.|post
+___ buruz hitz egin dute.|Aldaketa klimatikoari|Aldaketa klimatikoak,Aldaketa klimatikoaren,Aldaketa klimatikoan|Han hablado sobre el cambio climático.|post
+Krisiaren ___, enpresa itxi zuten.|ondorioz|ondorioa,ondorioak,ondorioari|A consecuencia de la crisis, cerraron la empresa.|zerez
+Hori da nik irakurri ___ liburua.|dudan|dut,dudala,dudanik|Ese es el libro que he leído.|mend
+Ez dut uste egia ___.|denik|da,den,baita|No creo que sea verdad.|mend
+Hizkuntza bat ikasteko ___ onena praktikatzea da.|modurik|modua,moduak,moduari|La mejor manera de aprender un idioma es practicar.|part
+Lagunen ___ lortu dugu lana.|bidez|bidea,bideak,bideko|Hemos conseguido el trabajo por medio de amigos.|zerez
+___ egindako eskaera onartu dute.|Udalari|Udalak,Udala,Udalaren|Han aceptado la petición hecha al ayuntamiento.|nori`,
+aA1:`Ni ikaslea ___.|naiz|zara,da,gara|Soy estudiante.|vn
+Gu etxean ___.|gaude|nago,daude,zaude|Estamos en casa.|trin
+Zu nongoa ___?|zara|da,naiz,dira|¿De dónde eres?|vn
+Haiek kotxe bat ___.|dute|du,dugu,dut|Ellos tienen un coche.|vnk
+Zuk anaia bat ___.|duzu|dut,du,dute|Tú tienes un hermano.|vnk
+Nik bi arreba ___.|ditut|dut,ditu,dugu|Yo tengo dos hermanas.|vnk
+Miren lanera ___.|doa|noa,doaz,goaz|Miren va al trabajo.|trin
+Ni autobusean ___.|nator|dator,zatoz,gatoz|Vengo en autobús.|trin
+Nik euskara ikasten ___.|dut|naiz,nago,ditut|Yo estudio euskera.|vnk
+Umeak parkean ___.|daude|dago,gaude,zaude|Los niños están en el parque.|trin
+Gaur goiz jaiki ___.|naiz|dut,nago,du|Hoy me he levantado pronto.|vn
+Liburuak irakurri ___.|ditugu|dugu,gara,gaude|Hemos leído los libros.|vnk`,
+aA2:`Atzo zinemara joan ___.|nintzen|naiz,nuen,zen|Ayer fui al cine.|vn
+Atzo ogia erosi ___.|nuen|dut,nintzen,nituen|Ayer compré pan.|vnk
+Niri txokolatea gustatzen ___.|zait|zaio,zaizkit,naiz|Me gusta el chocolate.|vni
+Guri mendiak gustatzen ___.|zaizkigu|zaigu,zaizkio,gara|Nos gustan las montañas.|vni
+Nik amari loreak eman ___.|dizkiot|diot,dizkit,ditut|Le he dado flores a mi madre.|vnnk
+Anek niri mezu bat bidali ___.|dit|dio,dut,dizkit|Ane me ha enviado un mensaje.|vnnk
+Bihar lagunekin afalduko ___.|dugu|gara,ditugu,genuen|Mañana cenaremos con los amigos.|vnk
+Lehen Bilbon bizi ___.|ginen|gara,genuen,ziren|Antes vivíamos en Bilbao.|vn
+Zuk gidatzen ___?|badakizu|badakit,badaki,badakigu|¿Sabes conducir?|trin
+Haiek atzo filmak ikusi ___.|zituzten|zuten,ziren,dituzte|Ellos vieron películas ayer.|vnk
+Ni atzo etxean ___, gaixorik.|nengoen|nago,zegoen,geunden|Ayer estaba en casa, enfermo.|trin
+Nik galdera bat egin nahi ___.|dizut|dizu,naiz,dit|Quiero hacerte una pregunta.|vnnk`,
+aB1:`Dirua banu, etxe bat erosiko ___.|nuke|dut,nuen,nintzateke|Si tuviera dinero, compraría una casa.|bald
+Denbora ___, zurekin joango nintzateke.|banu|badut,banintz,nuke|Si tuviera tiempo, iría contigo.|bald
+Ni zu ___, ez nuke hori egingo.|banintz|banu,naiz,nintzateke|Si yo fuera tú, no haría eso.|bald
+Etor ___ gurekin!|zaitez|zara,ezazu,zaitezke|¡Ven con nosotros!|agin
+Irakur ___ testua, mesedez.|ezazu|zaitez,duzu,dezakezu|Lee el texto, por favor.|agin
+Hemen ezin ___ erre.|da|dezake,dira,zaio|Aquí no se puede fumar.|ahal
+Hori nik egin ___.|dezaket|naiteke,dezake,nuke|Eso lo puedo hacer yo.|ahal
+Nahi baduzu, bihar etor ___.|zaitezke|dezakezu,naiteke,daiteke|Si quieres, puedes venir mañana.|ahal
+Guk haiei argazkiak bidali ___ atzo.|genizkien|genien,dizkiegu,genituen|Ayer les enviamos las fotos.|vnnk
+Esan dit bihar etorriko ___.|dela|den,da,delako|Me ha dicho que vendrá mañana.|mend
+Ez naiz joan, gaixorik ___.|nagoelako|nagoela,nagoen,zegoelako|No he ido porque estoy enfermo.|mend
+Ez dakit non ___.|dagoen|dago,dagoela,dagoelako|No sé dónde está.|mend`,
+aB2:`Jakin izan banu, ez ___ etorriko.|nintzatekeen|nintzateke,naiz,nukeen|Si lo hubiera sabido, no habría venido.|bald
+Garaiz iritsi izan ___, trena hartuko genukeen.|bagina|bagara,bagenu,ginen|Si hubiéramos llegado a tiempo, habríamos cogido el tren.|bald
+Lagundu izan bazenit, amaituko ___.|nukeen|nuke,nintzatekeen,dut|Si me hubieras ayudado, lo habría terminado.|bald
+Nahi dut zuk egia jakin ___.|dezazun|duzun,dezakezu,ezazu|Quiero que sepas la verdad.|subj
+Utzi atea irekita, katua sar ___.|dadin|dezan,da,daiteke|Deja la puerta abierta para que entre el gato.|subj
+Esan diot etor ___.|dadila|dezala,daiteke,zen|Le he dicho que venga.|subj
+Hori gerta ___, baina ez da ohikoa.|daiteke|dezake,dadin,zaitezke|Eso puede ocurrir, pero no es habitual.|ahal
+Garai hartan inork ez ___ hori egin.|zezakeen|zitekeen,dezake,daiteke|En aquella época nadie podía hacer eso.|ahal
+Lan hori atzo egin ___.|zitekeen|daiteke,zezakeen,dadin|Ese trabajo se podía haber hecho ayer.|ahal
+Eman ___ giltzak, mesedez.|iezazkidazu|iezadazu,ezazu,dizkidazu|Dame las llaves, por favor.|agin
+Gonbidatuko bazintuzte, joango ___?|zinateke|zenuke,zaitezke,zara|Si te invitaran, ¿irías?|bald
+Nik zu ikusi ___ atzo.|zintudan|nuen,nizun,zaitut|Yo te vi ayer.|vnk`};
+const GR=new Map();
+for(const [k,v] of Object.entries(GSRC))v.split('\n').forEach((l,i)=>{const [q,a,o,es,rule]=l.split('|');GR.set(k+'-'+i,{k:k[0],lv:k.slice(1),q,a,o:o.split(','),es,rule,eu:q.replace('___',a)})});
+const isG=g=>g==='dekl'||g==='adi'||g==='nnn'||g==='mine';
+/* nor-nori-nork: columnas en el orden ni, hura, gu, zu, zuek, haiek */
+const PN=['ni','hura','gu','zu','zuek','haiek'],NK=['nik','hark','guk','zuk','zuek','haiek'],NI=['niri','hari','guri','zuri','zuei','haiei'];
+const TB={nk:{p:`hura|dut,du,dugu,duzu,duzue,dute;haiek|ditut,ditu,ditugu,dituzu,dituzue,dituzte;ni|-,nau,-,nauzu,nauzue,naute;gu|-,gaitu,-,gaituzu,gaituzue,gaituzte;zu|zaitut,zaitu,zaitugu,-,-,zaituzte;zuek|zaituztet,zaituzte,zaituztegu,-,-,zaituztete`,
+i:`hura|nuen,zuen,genuen,zenuen,zenuten,zuten;haiek|nituen,zituen,genituen,zenituen,zenituzten,zituzten;ni|-,ninduen,-,ninduzun,ninduzuen,ninduten;gu|-,gintuen,-,gintuzun,gintuzuen,gintuzten;zu|zintudan,zintuen,zintugun,-,-,zintuzten;zuek|zintuztedan,zintuzten,zintuztegun,-,-,zintuzteten`},
+ni:{p:`hura|zait,zaio,zaigu,zaizu,zaizue,zaie;haiek|zaizkit,zaizkio,zaizkigu,zaizkizu,zaizkizue,zaizkie`,
+i:`hura|zitzaidan,zitzaion,zitzaigun,zitzaizun,zitzaizuen,zitzaien;haiek|zitzaizkidan,zitzaizkion,zitzaizkigun,zitzaizkizun,zitzaizkizuen,zitzaizkien`},
+nnn:{p:`ni|-,dit,-,didazu,didazue,didate;hura|diot,dio,diogu,diozu,diozue,diote;gu|-,digu,-,diguzu,diguzue,digute;zu|dizut,dizu,dizugu,-,-,dizute;zuek|dizuet,dizue,dizuegu,-,-,dizuete;haiek|diet,die,diegu,diezu,diezue,diete`,
+i:`ni|-,zidan,-,zenidan,zenidaten,zidaten;hura|nion,zion,genion,zenion,zenioten,zioten;gu|-,zigun,-,zenigun,zeniguten,ziguten;zu|nizun,zizun,genizun,-,-,zizuten;zuek|nizuen,zizuen,genizuen,-,-,zizueten;haiek|nien,zien,genien,zenien,zenieten,zieten`}};
+const NF=new Map();
+for(const sy in TB)for(const t in TB[sy])TB[sy][t].split(';').forEach(l=>{const [row,fs]=l.split('|');fs.split(',').forEach((f,c)=>{if(f==='-')return;const x=PN.indexOf(row);
+  const add=(nor,nori,nork,f)=>NF.set(['N',sy,t,nor,nori,nork].join('-'),{sy,t,nor,nori,nork,f});
+  if(sy==='nk')add(x,'x',c,f);else if(sy==='ni')add(x,c,'x',f);else{add(1,x,c,f);add(5,x,c,f.replace('i','izki'))}})});
+const HE=['he','ha','hemos','has','habéis','han'],SU=['yo','él/ella','nosotros','tú','vosotros','ellos/ellas'],CL=['me','le','nos','te','os','les'],AQ=['a mí','a él/ella','a nosotros','a ti','a vosotros','a ellos/ellas'];
+const ar=(b)=>['é','ó','amos','aste','asteis','aron'].map(x=>b+x);
+const VB={nk:[['ikusi','visto',['vi','vio','vimos','viste','visteis','vieron'],'filma','la película','las películas'],['aurkitu','encontrado',ar('encontr'),'giltza','la llave','las llaves'],['entzun','oído',['oí','oyó','oímos','oíste','oísteis','oyeron'],'abestia','la canción','las canciones']],
+nnn:[['eman','dado',['di','dio','dimos','diste','disteis','dieron'],'liburua','el libro','los libros'],['erakutsi','enseñado',ar('enseñ'),'argazkia','la foto','las fotos'],['bidali','enviado',ar('envi'),'oparia','el regalo','los regalos']],
+ni:[['gustatzen','gusta','gustaba','abestia','la canción','las canciones'],['ahaztu','olvidado','olvidó','giltza','la llave','las llaves'],['galdu','perdido','perdió','liburua','el libro','los libros']]};
+const pick=a=>a[Math.random()*a.length|0];
+function nItem(id){const x=NF.get(id);if(!x)return;const v=pick(VB[x.sy]),pa=x.t==='i',pl=x.nor===5,obj=v[3]+(pl?'k':''),es=v[pl?5:4],d=pa?'Atzo':'Gaur',D=pa?'Ayer':'Hoy',who=[];let q,e;
+  if(x.sy==='ni'){const n=NI[x.nori],a=AQ[x.nori],c=CL[x.nori];
+    if(v[0]==='gustatzen'){q=`${pa?'Lehen':'Orain'} ${n} ${obj} gustatzen ___.`;e=`${pa?'Antes':'Ahora'} ${a} ${c} ${v[pa?2:1]}${pl?'n':''} ${es}.`}
+    else{q=`${d} ${n} ${obj} ${v[0]} ___.`;e=`${D} ${a} se ${c} ${pa?(pl?v[2].replace('ó','aron').replace('diaron','dieron'):v[2]):(pl?'han ':'ha ')+v[1]} ${es}.`}
+    who.push(`NOR: ${obj} (${PN[x.nor]})`,`NORI: ${n}`)}
+  else{const k=NK[x.nork],vb=pa?v[2][x.nork]:HE[x.nork]+' '+v[1],n3=x.sy==='nnn',pers=!n3&&x.nor!==1&&x.nor!==5,o=pers?PN[x.nor]:obj;
+    q=`${d} ${k} ${n3?NI[x.nori]+' ':''}${o} ${v[0]} ___.`;
+    e=`${D} ${SU[x.nork]} ${n3?CL[x.nori]+' ':pers?CL[x.nor]+' ':''}${vb} ${pers?AQ[x.nor]:es}${n3?' '+AQ[x.nori]:''}.`;
+    who.push(`NOR: ${pers?o:`${o} (${PN[x.nor]})`}`);if(n3)who.push(`NORI: ${NI[x.nori]}`);who.push(`NORK: ${k}`)}
+  const near=y=>['t','nor','nori','nork'].filter(z=>y[z]!==x[z]).length,seen=new Set([x.f]),o=[];
+  for(const y of shuf([...NF.values()].filter(y=>y.sy===x.sy)).sort((a,b)=>near(a)-near(b))){if(o.length>2)break;if(!seen.has(y.f)){seen.add(y.f);o.push(y.f)}}
+  return {id,q,a:x.f,o,es:e,eu:q.replace('___',x.f),get nota(){return `${who.join(' · ')} · ${tr(pa?'past':'pres')}`}}}
+let NS={sys:['nk','ni','nnn'],ten:['p'],mode:['c'],per:null};
+const nPers=()=>NS.per??LV.some(l=>l[0]==='B');
+const nSel=()=>[...NF].filter(([,x])=>NS.sys.includes(x.sy)&&NS.ten.includes(x.t)&&(nPers()||x.sy!=='nk'||x.nor===1||x.nor===5));
+let MF=new Map(),fcol=null,foff=null,FE={id:null,src:null,h:null,k:'d'};
+const hid=id=>!!G.H?.[id];
+let G={},gx=false,gref=null,LV=['A2','B1'];
+let W=new Map(),col=null,off=null,goff=null,saved=false,ready=false,local=false,edit=null,S=null,view='home',voice=null,tt;
+const busy=new Map(),KEY='hitzez-hitz';
+const L={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const alts=s=>String(s??'').split(/[,;\/]/).map(x=>x.trim()).filter(Boolean);
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¡!¿?.]/g,'').replace(/\s+/g,' ').trim();
+const art=s=>norm(s).replace(/^(el|la|los|las|un|una|unos|unas) (?=.)/,'');
+const all=()=>[...W].map(([id,w])=>({eu:'',es:'',box:0,due:0,ok:0,ko:0,at:0,...w,lv:lvOf(w),id}));
+let PLV=null;
+function lvOf(w){if(Array.isArray(w.lv)&&w.lv.length)return w.lv;PLV??=new Map(LEVELS.flatMap(l=>PACK[l].split(';').map(x=>[norm(x.split('=')[0]),l])));const l=PLV.get(norm(w.eu))||(LEVELS.includes(w.tema)?w.tema:null);return l?[l]:[]}
+const inLv=w=>!w.lv?.length||w.lv.some(l=>LV.includes(l));
+const lvTag=w=>w.lv?.length?w.lv.join(' '):tr('noLvT');
+const chips=(id,sel)=>{$(id).innerHTML=LEVELS.map(l=>`<button type="button" data-v="${l}" aria-pressed="${sel.includes(l)}">${l}</button>`).join('')};
+const flip=(a,l)=>LEVELS.filter(x=>x===l?!a.includes(x):a.includes(x));
+let WL=[];
+const word=id=>all().find(w=>w.id===id);
+const dueOf=a=>a.filter(w=>w.due<=Date.now());
+const pool=()=>{const t=$('tema').value;return all().filter(w=>(!t||w.tema===t)&&inLv(w))};
+const inDays=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return +d};
+function toast(m,undo){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
+
+/* guardado: una escritura a la vez por palabra */
+function persist(id,op){
+  if(local){L.set(KEY,JSON.stringify([...W]));return Promise.resolve(true)}
+  const w=W.get(id);
+  const p=(busy.get(id)||Promise.resolve()).then(op).then(()=>saved=true,e=>{
+    if(!saved&&e?.code==='invalid_argument'){const g=G,f=MF;if(!local)goLocal();MF=new Map([...MF,...f]);L.set(KEY+'-fr',JSON.stringify([...MF]));if(w)W.set(id,w);G={...G,...g};L.set(KEY+'-gram',JSON.stringify(G));L.set(KEY,JSON.stringify([...W]));render();return true}
+    toast(tr(e?.code==='quota_exceeded'?'full':'noSave'));return false});
+  busy.set(id,p);return p}
+function put(id,w){const {id:_,...d}=w;W.set(id,d);return persist(id,()=>col.doc(id).set(d))}
+function del(id){const w=W.get(id);W.delete(id);render();persist(id,()=>col.doc(id).delete());toast(tr('deleted',w.eu),()=>{put(id,w);render()})}
+function saveG(id){
+  if(local){L.set(KEY+'-gram',JSON.stringify(G));return}
+  persist('#gram',()=>gx?gref.update({[id]:G[id]}):gref.set({...G}).then(()=>{gx=true}))}
+const URL_=location.href.split('#')[0].split('?')[0],cl=v=>String(v??'').replace(/\|/g,'/').replace(/\s+/g,' ').trim();
+const tail=a=>{while(a.length&&!a[a.length-1])a.pop();return a.map(x=>' | '+x).join('')};
+const wLine=w=>`${cl(w.eu)} = ${cl(w.es)}${tail([cl(w.tema),cl(w.nota),lvOf(w).join(' ')])}`;
+const fLine=x=>`${cl(x.q).replace('___',()=>`[${cl(x.a)}]`)} = ${cl(x.es)}${tail([cl(x.o.join(', ')),x.k==='a'?'aditzak':'kasuak',cl(x.nota),(x.lv||[]).join(' ')])}`;
+const bundle=(ws,fs)=>['Hitzez hitz',...(ws.length?['','HITZAK',...ws.map(wLine)]:[]),...(fs.length?['','ESALDIAK',...fs.map(fLine)]:[]),'',URL_].join('\n');
+const lvSplit=l=>{const p=l.split('|').map(x=>x.trim());p.lv=null;if(p.length>1&&/^((A1|A2|B1|B2)[\s,]*)+$/i.test(p[p.length-1])){const t=p.pop().toUpperCase();p.lv=LEVELS.filter(x=>t.includes(x))};return p};
+async function fixLv(eu,lv){const w=all().find(x=>norm(x.eu)===norm(eu));if(!w||w.lv.length||!lv?.length)return false;const {id,...d}=w;return put(id,{...d,lv})}
+async function importText(text,def=[]){let w=0,f=0,rep=0;const bad=[],hw=new Set(all().map(x=>norm(x.eu))),fk=x=>norm(x.eu)+'|'+norm(x.a),hf=new Set([...MF.values()].map(fk));let stop=false;
+  for(const raw of text.split(/\r?\n/)){const l=raw.replace(/^\s*\[\d[^\]]*\]\s*[^:=]{1,60}:\s*/,'').replace(/[\u200e\u200f\u202a-\u202e]/g,'').trim();
+    if(!l||/^(hitzez hitz|hitzak|esaldiak)$/i.test(l)||/^https?:/.test(l))continue;if(stop){bad.push(raw);continue}
+    const p=lvSplit(l),lv=p.lv||def,e=p[0].indexOf('='),L_=e<0?p[0]:p[0].slice(0,e).trim(),R_=e<0?'':p[0].slice(e+1).trim(),m=L_.match(/^([^[]*)\[([^\]]+)\](.*)$/)||L_.match(/^([^*]*)\*([^*]+)\*(.*)$/);
+    if(m){const a=m[2].trim();if(!R_||!a){bad.push(raw);continue}
+      const x={eu:(m[1]+a+m[3]).trim(),q:(m[1]+'___'+m[3]).trim(),a,es:R_,o:fSpl(p[1]||'').filter(y=>norm(y)!==norm(a)).slice(0,3),k:/^(adi|ver)/i.test(p[2]||'')?'a':/^(kas|cas)/i.test(p[2]||'')?'d':FE.k,nota:p[3]||'',lv:[...lv],at:Date.now()+f};
+      if(hf.has(fk(x))){rep++;continue}const id=newId();MF.set(id,x);if(!await saveF(id)){MF.delete(id);bad.push(raw);stop=true;continue}hf.add(fk(x));f++;continue}
+    const n=e>0?[0,L_,R_]:p[0].match(/^(.+?)\s*(?:\t|:| - | – )\s*(.+)$/);if(!n||!n[1]||!n[2]){bad.push(raw);continue}
+    if(hw.has(norm(n[1]))){await fixLv(n[1],p.lv);rep++;continue}const id=newId();if(!await put(id,{...fresh(n[1].trim(),n[2].trim(),p[1]||'',p[2]||'',[...lv]),at:Date.now()+w})){W.delete(id);bad.push(raw);stop=true;continue}hw.add(norm(n[1]));w++}
+  render();return {w,f,rep,bad,stop}}
+const impMsg=x=>x.w+x.f+x.rep?[tr('rAdd',x.w,x.f),x.rep?tr('rep',x.rep):'',x.bad.length?tr('rBad',x.bad.length):''].filter(Boolean).join('. ')+'.':'';
+async function impBox(box,btn,none,def=[]){if(!ready)return toast(tr('hold'));if(!$(box).value.trim())return toast(tr(none));$(btn).disabled=true;const x=await importText($(box).value,def);$(btn).disabled=false;if(!x.w&&!x.f&&!x.rep)return x.stop||toast(tr(none));$(box).value=x.bad.join('\n');if(!x.stop)toast(impMsg(x))}
+function saveF(id){const d=MF.get(id);if(local){L.set(KEY+'-fr',JSON.stringify([...MF]));return Promise.resolve(true)}return persist('#f'+id,()=>d?fcol.doc(id).set(d):fcol.doc(id).delete())}
+function setHid(id,v){G={...G,H:{...G.H,[id]:v}};saveG('H')}
+function ggrade(id,ok){let [b,d]=G[id]||[0,0];const now=Date.now();if(ok){if(d<=now){b=Math.min(5,b+1);d=inDays(IV[b])}}else{b=Math.max(0,b-2);d=now}G={...G,[id]:[b,d]};saveG(id)}
+const item=id=>{if(!S?.gram)return word(id);if(S.game==='nnn')return S.it[id]??=nItem(id);if(id.startsWith('M-')){const m=MF.get(id.slice(2));return m&&{...m,id}}const x=GR.get(id);return x&&{...x,id,nota:RULE[x.rule][LG==='eu'?1:0]}};
+const newId=()=>'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fresh=(eu,es,tema='',nota='',lv=[])=>({eu,es,tema,nota,lv,box:0,due:0,ok:0,ko:0,at:Date.now()});
+function grade(id,ok){const w=word(id);if(!w)return;const now=Date.now();
+  if(ok){w.ok++;if(w.due<=now){w.box=Math.min(5,w.box+1);w.due=inDays(IV[w.box])}}else{w.ko++;w.box=Math.max(0,w.box-2);w.due=now}
+  put(id,w)}
+
+async function addMany(rows){let n=0,rep=0;const have=new Set(all().map(w=>norm(w.eu)));
+  for(const [eu,es,tema,lv] of rows){if(have.has(norm(eu))){rep++;continue}have.add(norm(eu));if(!await put(newId(),fresh(eu,es,tema,'',lv)))break;n++}
+  render();toast(tr('added',n,rep))}
+
+/* pantallas */
+function go(v){view=v;for(const s of ['home','words','stats','frases','send','nnn','play'])$(s).hidden=s!==v;$('lang').hidden=v==='play';
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===(v==='nnn'?'home':v==='send'?'words':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(v!=='play')S=null;render();scrollTo(0,0)}
+function render(){
+  const a=all(),ts=[...new Set(a.map(w=>w.tema).filter(Boolean))].sort((x,y)=>x.localeCompare(y)),cur=$('tema').value;
+  $('tema').innerHTML='<option value="">'+tr('all')+'</option>'+ts.map(t=>`<option>${esc(t)}</option>`).join('');$('tema').value=ts.includes(cur)?cur:'';
+  $('temas').innerHTML=ts.map(t=>`<option value="${esc(t)}">`).join('');
+  if(view==='home')home();if(view==='words')list();if(view==='stats')stats();if(view==='nnn')tabs();if(view==='frases')frases();if(view==='send')sendV()}
+/* mis frases */
+const toks=()=>$('fq').value.trim().split(/\s+/).filter(Boolean);
+function cut(t,[a,b]){const m=t.slice(a,b+1).join(' ').match(/^([¿¡"«(]*)(.*?)([.,;:!?…"»)]*)$/);return m[2]?{a:m[2],q:[...t.slice(0,a),m[1]+'___'+m[3],...t.slice(b+1)].join(' ')}:null}
+function fT(){FE.lv??=[];chips('flvf',FE.lv);$('ft').textContent=tr(FE.id||FE.src?'fEd':'fNew');$('fgo').textContent=tr('fSave');$('fx').hidden=!(FE.id||FE.src);
+  $('fk').querySelectorAll('button').forEach(b=>{b.textContent=tr('g')[b.dataset.v==='d'?'dekl':'adi'][0];b.setAttribute('aria-pressed',b.dataset.v===FE.k)});
+  const t=toks();$('fwb').hidden=!t.length;$('fw').innerHTML=t.map((w,i)=>`<button type="button" data-i="${i}" lang="eu" aria-pressed="${!!FE.h&&i>=FE.h[0]&&i<=FE.h[1]}">${esc(w)}</button>`).join('')}
+function fClear(){FE={id:null,src:null,h:null,k:FE.k,lv:FE.lv};for(const i of ['fq','ftr','fo','fn'])$(i).value='';fT()}
+function fLoad(x,id,src){FE={id,src,h:null,k:x.k,lv:Array.isArray(x.lv)?[...x.lv]:x.lv?[x.lv]:[]};$('fq').value=x.eu;$('ftr').value=x.es;$('fo').value=x.o.join(', ');$('fn').value=x.nota||'';
+  const n=x.q.split('___')[0],a=(n.match(/\s/g)||[]).length;FE.h=[a,a+x.a.trim().split(/\s+/).length-1];fT();scrollTo(0,0);$('fq').focus({preventScroll:true})}
+const fSpl=v=>[...new Set(v.split(',').map(x=>x.trim()).filter(Boolean))];
+function frases(){const k=v=>tr('g')[v==='d'?'dekl':'adi'][0],gp=x=>esc(x.q).replace('___',`<b style="color:var(--redt)">${esc(x.a)}</b>`),m=[...MF].sort((a,b)=>b[1].at-a[1].at);
+  $('fmh').textContent=tr('fMine',m.length);$('fplay').disabled=!m.length;
+  $('fl').innerHTML=m.map(([id,x])=>`<li><div><span class="w" lang="eu">${gp(x)}</span><br>${esc(x.es)}<br><small class="soft">${esc(lvTag(x))} · ${k(x.k)}${x.o.length?' · '+esc(x.o.join(', ')):''}${x.nota?' · '+esc(x.nota):''}</small></div><div class="row" style="gap:0"><button data-fe="${esc(id)}">${tr('edit')}</button><button data-fd="${esc(id)}">${tr('del')}</button></div></li>`).join('')||`<li>${tr('fNone')}</li>`;
+  $('fal').innerHTML=[...GR].filter(([,x])=>LV.includes(x.lv)).map(([id,x])=>`<li class="${hid(id)?'off':''}"><div><span class="w" lang="eu">${gp(x)}</span><br>${esc(x.es)}<br><small class="soft">${x.lv} · ${k(x.k)}</small></div><div class="row" style="gap:0"><button data-fc="${id}">${tr('fCh')}</button><button data-fh="${id}">${tr(hid(id)?'fShow':'fHide')}</button></div></li>`).join('')}
+$('fq').oninput=()=>{const t=toks().length;if(FE.h&&FE.h[1]>=t)FE.h=null;fT()};
+$('fw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,h=FE.h;
+  FE.h=!h?[i,i]:i===h[0]-1?[i,h[1]]:i===h[1]+1?[h[0],i]:h[0]===i&&h[1]===i?null:[i,i];fT()};
+$('flvf').onclick=e=>{const l=e.target.closest('button')?.dataset.v;if(l){FE.lv=flip(FE.lv,l);fT()}};
+$('fk').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){FE.k=v;fT()}};
+$('fx').onclick=fClear;$('fplay').onclick=()=>start('mine');
+$('ff').onsubmit=e=>{e.preventDefault();if(!ready)return toast(tr('hold'));const t=toks(),c=FE.h&&cut(t,FE.h),es=$('ftr').value.trim();if(!t.length||!es)return;if(!c)return toast(tr('fNeed'));if(!FE.lv.length)return toast(tr('lvNeed'));
+  const id=FE.id||newId(),old=MF.get(id);MF.set(id,{...(old?.src?{src:old.src,ed:true}:{}),eu:t.join(' '),...c,es,o:fSpl($('fo').value).filter(x=>norm(x)!==norm(c.a)).slice(0,3),nota:$('fn').value.trim(),k:FE.k,lv:[...FE.lv],at:old?.at||Date.now()});saveF(id);
+  if(FE.src)setHid(FE.src,true);fClear();frases();toast(tr('fOk'))};
+$('frases').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+  if(d.fe){const x=MF.get(d.fe);if(x)fLoad(x,d.fe,null)}
+  if(d.fd){const id=d.fd,x=MF.get(id);if(!x)return;MF.delete(id);saveF(id);if(FE.id===id)fClear();frases();toast(tr('fDel'),()=>{MF.set(id,x);saveF(id);frases()})}
+  if(d.fc){const x=GR.get(d.fc);fLoad({...x,nota:RULE[x.rule][LG==='eu'?1:0]},null,d.fc)}
+  if(d.fh){setHid(d.fh,!hid(d.fh));frases()}});
+$('fbgo').onclick=()=>FE.lv?.length?impBox('fb2','fbgo','fFmt',FE.lv):toast(tr('lvNeed'));
+/* enviar y recibir */
+let SD={w:['w','f'],r:'new'},sList=[];
+function sendV(){$('sw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',SD.w.includes(b.dataset.v)));$('sr').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',SD.r===b.dataset.v));
+  const from=SD.r==='all'?-1:SD.r==='week'?Date.now()-7*864e5:null,f=(a,k)=>SD.w.includes(k)?a.filter(x=>x.at>(from??(G['sent_'+k]||0))).sort((x,y)=>x.at-y.at):[];
+  const w=f(all(),'w'),p=f([...MF.values()],'f');sList=[w,p];$('sn').textContent=tr('sN',w.length,p.length);$('sgo').disabled=!ready||!(w.length+p.length);$('stx').value=w.length+p.length?bundle(w,p):''}
+$('sw').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;const n=SD.w.includes(v)?SD.w.filter(x=>x!==v):[...SD.w,v];if(n.length){SD.w=n;sendV()}};
+$('sr').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){SD.r=v;sendV()}};
+$('sgo').onclick=()=>{const old=[G.sent_w||0,G.sent_f||0],mk=v=>['w','f'].forEach((k,i)=>{if(G['sent_'+k]===v[i]||!v[i]&&!G['sent_'+k])return;G={...G,['sent_'+k]:v[i]};saveG('sent_'+k)}),now=sList.map((l,i)=>Math.max(old[i],...l.map(x=>x.at)));
+  navigator.clipboard.writeText($('stx').value).then(()=>{mk(now);toast(tr('sDone'),()=>{mk(old);sendV()})},()=>{$('stx').focus();$('stx').select();toast(tr('copyX'))})};
+$('rgo').onclick=()=>impBox('rtx','rgo','rNo');
+document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>go('send'));
+/* piezas: c = color (N nor, I nori, K nork, X otra), v = 7 valores (ni, hi, hura, gu, zu, zuek, haiek) o m = la misma para todas */
+const FP=['Ni','Hi','Hura','Gu','Zu','Zuek','Haiek'];
+const FM={
+nk:{p:{f:[['NOR','N'],['raíz / erroa','N'],['NORK','K']],cols:[['NOR','N',['n-au','h-au','d-u','g-aitu','z-aitu','z-aituzte','d-itu']],['NORK','K',['-t','-k / -n','—','-gu','-zu','-zue','-te']]],
+  ex:[[['d','N'],['u','N'],['t','K'],'nik hura'],[['d','N'],['itu','N'],['zu','K'],'zuk haiek'],[['n','N'],['au','N'],['zu','K'],'zuk ni']],
+  no:['NOR va delante: d- (hura), d-itu (haiek), n-au (ni)… NORK va al final.','NOR aurrean doa: d- (hura), d-itu (haiek), n-au (ni)… NORK amaieran.']},
+ i:{f:[['NORK','K'],['u / itu','N'],['-(e)n','X']],cols:[['NORK','K',['n-','h-','z-','gen-','zen-','zen- … -te-','z- … -te-']],['NOR','N','u (hura) · itu (haiek)'],['','X','-(e)n']],
+  ex:[[['n','K'],['u','N'],['en','X'],'nik hura'],[['gen','K'],['itu','N'],['en','X'],'guk haiek'],[['z','K'],['u','N'],['te','K'],['n','X'],'haiek hura']],
+  no:['En pasado NORK pasa delante. Si NOR es ni, gu, zu o zuek, va NOR delante: ninduen, gintuen, zintudan.','Iraganean NORK aurrera doa. NOR ni, gu, zu edo zuek bada, NOR doa aurrean: ninduen, gintuen, zintudan.']}},
+ni:{p:{f:[['za + i / izki','N'],['NORI','I']],cols:[['NOR','N','za-i (hura) · za-izki (haiek)'],['NORI','I',['-t','-k / -n','-o','-gu','-zu','-zue','-e']]],
+  ex:[[['za','N'],['i','N'],['t','I'],'niri hura'],[['za','N'],['izki','N'],['gu','I'],'guri haiek'],[['za','N'],['i','N'],['e','I'],'haiei hura']],
+  no:['Con gustatu, ahaztu, galdu…: lo que gusta o se olvida es NOR.','Gustatu, ahaztu, galdu… aditzekin: gustatzen edo ahazten dena NOR da.']},
+ i:{f:[['zitza + i / izki','N'],['NORI','I'],['-n','X']],cols:[['NOR','N','zitza-i (hura) · zitza-izki (haiek)'],['NORI','I',['-da','-a / -na','-o','-gu','-zu','-zue','-e']],['','X','-n']],
+  ex:[[['zitza','N'],['i','N'],['da','I'],['n','X'],'niri hura'],[['zitza','N'],['izki','N'],['o','I'],['n','X'],'hari haiek']],
+  no:['La -t de NORI pasa a -da- cuando le sigue la -n: zait, zitzaidan.','NORIren -t -da- bihurtzen da atzetik -n datorrenean: zait, zitzaidan.']}},
+nnn:{p:{f:[['d + i / izki','N'],['NORI','I'],['NORK','K']],cols:[['NOR','N','d-i (hura) · d-izki (haiek)'],['NORI','I',['-t (-da-)','-k / -n (-a- / -na-)','-o','-gu','-zu','-zue','-e']],['NORK','K',['-t','-k / -n','—','-gu','-zu','-zue','-te']]],
+  ex:[[['d','N'],['i','N'],['o','I'],['t','K'],'nik hari hura'],[['d','N'],['izki','N'],['da','I'],['zu','K'],'zuk niri haiek'],[['d','N'],['i','N'],['e','I'],['gu','K'],'guk haiei hura']],
+  no:['La -t de NORI pasa a -da- si le sigue NORK: dit, pero didazu.','NORIren -t -da- bihurtzen da atzetik NORK datorrenean: dit, baina didazu.']},
+ i:{f:[['NORK','K'],['i / izki','N'],['NORI','I'],['-n','X']],cols:[['NORK','K',['n-','h-','z-','gen-','zen-','zen- … -te-','z- … -te-']],['NOR','N','i (hura) · izki (haiek)'],['NORI','I',['-da','-a / -na','-o','-gu','-zu','-zue','-e']],['','X','-n']],
+  ex:[[['n','K'],['i','N'],['o','I'],['n','X'],'nik hari hura'],[['zen','K'],['i','N'],['da','I'],['n','X'],'zuk niri hura'],[['z','K'],['izki','N'],['e','I'],['te','K'],['n','X'],'haiek haiei haiek']],
+  no:['En pasado NORK pasa delante y la forma acaba en -n. Con zuek y haiek, -te- va antes de la -n.','Iraganean NORK aurrera doa eta forma -n-z amaitzen da. Zuek eta haiekin, -te- -n-ren aurretik.']}}};
+function forms(){const T=NM=>tr(NM==='p'?'pres':'past'),L=LG==='eu'?1:0,nm={nk:'Nor-nork',ni:'Nor-nori',nnn:'Nor-nori-nork'};let h='';
+  for(const sy of NS.sys)for(const t of NS.ten){const d=FM[sy][t];
+    const head=`<tr><th scope="col" class="X">${tr('nPer2')}</th>${d.cols.map(([n,c])=>`<th scope="col" class="${c}">${n||'·'}</th>`).join('')}</tr>`;
+    const body=FP.map((p,i)=>`<tr><th scope="row">${p}</th>${d.cols.map(([,c,v])=>Array.isArray(v)?`<td class="${c}" lang="eu">${v[i]}</td>`:i?'':`<td class="${c} m" rowspan="7" lang="eu">${v}</td>`).join('')}</tr>`).join('');
+    h+=`<div class="fb"><h3>${nm[sy]} · ${T(t)}</h3><div class="fx" lang="eu">${d.f.map(([x,c])=>`<span class="${c}">${x}</span>`).join('+')}</div>
+      <table class="ft"><thead>${head}</thead><tbody>${body}</tbody></table>
+      <div class="ex" aria-label="${tr('nEx')}">${d.ex.map(e=>`<span lang="eu">${e.slice(0,-1).map(([x,c])=>`<b class="sg ${c}">${x}</b>`).join('')}<em>${e[e.length-1]}</em></span>`).join('')}</div>
+      <p class="soft">${d.no[L]}</p></div>`}
+  $('forms').innerHTML=h+`<p class="soft">${tr('hiN')}</p>`}
+function tabs(){forms();
+  for(const [i,v] of [['nsys',NS.sys],['nten',NS.ten],['nmode',NS.mode],['nper',nPers()?['1']:[]]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',v.includes(b.dataset.v)));
+  $('nper').hidden=!NS.sys.includes('nk');$('noril').hidden=!NS.sys.includes('nnn');
+  const sel=nSel();$('ncount').textContent=tr('nCount',sel.filter(([id])=>G[id]?.[0]>0).length,sel.length);$('ngo').disabled=!ready;
+  const cell=id=>{const x=NF.get(id),g=G[id];return `<td${x&&g?` class="${g[0]>0?'k':'f'}"`:''} lang="eu">${x?x.f:'–'}</td>`};
+  const table=(cap,h,cols,rows,f)=>`<table><caption>${cap}</caption><thead><tr><th scope="col">${h}</th>${cols.map(c=>`<th scope="col">${PN[c]}</th>`).join('')}</tr></thead><tbody>${rows.map((n,i)=>`<tr><th scope="row">${n}</th>${cols.map(c=>cell(f(c,i))).join('')}</tr>`).join('')}</tbody></table>`;
+  const o=[0,1,2,3,4,5];let h='';
+  for(const t of NS.ten){const T=tr(t==='p'?'pres':'past');
+    if(NS.sys.includes('nk'))for(const c of nPers()?[[1,5],[0,2],[3,4]]:[[1,5]])h+=table(`Nor-nork · ${T}`,'NORK / NOR',c,NK,(n,k)=>`N-nk-${t}-${n}-x-${k}`);
+    if(NS.sys.includes('ni'))h+=table(`Nor-nori · ${T}`,'NORI / NOR',[1,5],NI,(n,k)=>`N-ni-${t}-${n}-${k}-x`);
+    if(NS.sys.includes('nnn')){const d=$('nori').value;h+=table(`Nor-nori-nork · ${NI[d]} · ${T}`,'NORK / NOR',[1,5],NK,(n,k)=>`N-nnn-${t}-${n}-${d}-${k}`)}}
+  $('tabs').innerHTML=h}
+function levels(){document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',LV.includes(b.dataset.lv)))}
+async function pack(){if(!ready)return toast(tr('hold'));const have=new Set(all().map(w=>norm(w.eu))),c=LV.flatMap(l=>PACK[l].split(';').map(x=>[...x.split('='),'',[l]])).filter(x=>!have.has(norm(x[0])));
+  if(!c.length)return toast(tr('packNo'));$('pack').disabled=true;await addMany(shuf(c).slice(0,10));$('pack').disabled=false}
+function home(){levels();const p=pool(),d=dueOf(p).length,n=W.size;
+  $('wins').innerHTML=GAMES.map(([k,min])=>{const [a,b]=tr('g')[k];return `<button class="win" data-game="${k}" ${p.length<min||!min&&!ready?'disabled':''}><i></i><span><b>${a}</b>${p.length<min&&n?tr('need',min):b}</span><i></i></button>`}).join('');
+  $('door').disabled=!ready;
+  $('dt').textContent=tr(!ready?'wait':!n?'first':d?'today':'done');
+  $('ds').textContent=!ready?'':!n?tr('firstS'):d?tr('todayN',d):tr('doneS')}
+const li=w=>`<li><div><span class="w" lang="eu">${esc(w.eu)}</span><br>${esc(w.es)}${w.nota?`<br><em class="soft">${esc(w.nota)}</em>`:''}<br><small class="soft">${tr('names')[w.box]||tr('names')[0]}${' · '+esc(lvTag(w))}${w.tema?' · '+esc(w.tema):''}${w.ok+w.ko?` · ${tr('score',w.ok,w.ko)}`:''}</small></div><div class="row" style="gap:0">${voice?`<button data-say="${esc(w.id)}">${tr('hear')}</button>`:''}<button data-ed="${esc(w.id)}">${tr('edit')}</button><button data-del="${esc(w.id)}" aria-label="${tr('del')}: ${esc(w.eu)}">${tr('del')}</button></div></li>`;
+function list(){const q=norm($('q').value),s=$('sort').value;let a=all();{const k=a.filter(w=>!w.lv.length).length;$('nolv').hidden=!k;$('nolv').textContent=k?tr('noLv',k):''}$('lh').textContent=a.length?tr('yoursN',a.length):tr('yours');
+  const n=a.length;a=a.filter(w=>!q||norm(w.eu+' '+w.es+' '+(w.tema||'')).includes(q));
+  a.sort(s==='az'?(x,y)=>x.eu.localeCompare(y.eu):s==='weak'?(x,y)=>y.ko-x.ko||x.box-y.box:s==='nolv'?(x,y)=>!!x.lv.length-!!y.lv.length||y.at-x.at:(x,y)=>y.at-x.at);
+  $('list').innerHTML=a.map(li).join('')||(n?`<li>${tr('noMatch')}</li>`:ready?`<li><div>${tr('empty')}<br><br><button class="sec" id="ex">${tr('ex')}</button></div></li>`:'')}
+function stats(){const a=all(),k=a.filter(w=>w.box===5).length,NM=tr('names'),c=NM.map((_,i)=>a.filter(w=>w.box===i).length),m=Math.max(1,...c);
+  $('known').textContent=k;$('knownt').textContent=tr('known',k,a.length);
+  $('bars').innerHTML=NM.map((t,i)=>`<div class="bar"><span>${t}</span><div><i style="width:${c[i]/m*100}%"></i></div><b>${c[i]}</b></div>`).join('');
+  $('gbars').innerHTML=LV.flatMap(l=>['dekl','adi'].map(g=>{const x=[...GR].filter(([,v])=>v.lv===l&&v.k===g[0]),n=x.filter(([id])=>G[id]?.[0]>0).length;return `<div class="bar"><span>${l} · ${tr('g')[g][0]}</span><div><i style="width:${n/x.length*100}%"></i></div><b>${n}/${x.length}</b></div>`})).join('');
+  $('nbars').innerHTML=[['nk','Nor-nork'],['ni','Nor-nori'],['nnn','Nor-nori-nork']].flatMap(([sy,nm])=>['p','i'].map(t=>{const x=[...NF].filter(([,v])=>v.sy===sy&&v.t===t&&(nPers()||sy!=='nk'||v.nor===1||v.nor===5)),n=x.filter(([id])=>G[id]?.[0]>0).length;return `<div class="bar"><span>${nm} · ${tr(t==='p'?'pres':'past')}</span><div><i style="width:${n/x.length*100}%"></i></div><b>${n}/${x.length}</b></div>`})).join('');
+  $('hard').innerHTML=a.filter(w=>w.ko&&w.box<5).sort((x,y)=>y.ko-x.ko).slice(0,8).map(li).join('')||`<li>${tr('noHard')}</li>`;
+}
+
+/* juegos */
+function start(game,ids){
+  const p=pool();let q=ids;
+  if(!q&&isG(game)){const now=Date.now(),rk=id=>{const x=G[id];return !x?1:x[1]<=now?0:2+x[0]};
+    q=shuf(game==='nnn'?nSel().map(x=>x[0]):[...(game==='mine'?[]:[...GR].filter(([id,v])=>v.k===game[0]&&LV.includes(v.lv)&&!hid(id)).map(x=>x[0])),...[...MF].filter(([,m])=>(game==='mine'||m.k===game[0])&&inLv(m)).map(x=>'M-'+x[0])]).sort((a,b)=>rk(a)-rk(b)).slice(0,10)}
+  if(!q){const d=shuf(dueOf(p)).sort((x,y)=>x.due-y.due),r=shuf(p.filter(w=>w.due>Date.now())).sort((x,y)=>x.box-y.box);
+    q=(game==='mix'?d.slice(0,15):[...d,...r].slice(0,game==='pairs'?5:10)).map(w=>w.id)}
+  if(!q.length)return isG(game)&&toast(tr('fEmpty'));$('toast').hidden=true;
+  S={game,it:{},gram:isG(game),q:shuf(q),n:q.length,done:0,miss:new Set,seen:new Set};go('play');game==='pairs'?pairs():next()}
+function bar(){$('pn').textContent=tr('of',S.done,S.n);$('pb').style.width=S.done/S.n*100+'%'}
+function next(){bar();$('fb').innerHTML='';
+  let w;while(S.q.length&&!(w=item(S.q[0])))S.q.shift(),S.n--;
+  if(!w)return end();
+  S.w=w;S.state='ask';if(S.gram)return gap(w);const sel=$('dir').value;S.from=sel==='mix'?(Math.random()<.5?'eu':'es'):sel;
+  let g=S.game;if(g==='mix')g=w.box===0?'choice':w.box<3?['choice','letters'][Math.random()*2|0]:'type';
+  if(g==='choice'&&W.size<4)g='flash';
+  const t=alts(w.eu)[0]||w.eu;if(g==='letters'&&(t.replace(/\s/g,'').length<3||t.length>16||new Set(t).size<2))g='type';
+  if(g==='letters')S.from='es';S.g=g;S.to=S.from==='eu'?'es':'eu';
+  ({flash,choice,type,letters})[g](w,t)}
+const q=(w,h)=>`<div class="card"><span class="w" lang="${S.from}">${esc(w[S.from])}</span><span class="soft">${h}</span></div>`;
+function flash(w){$('stage').innerHTML=`<button class="card" id="flip"><span class="w" lang="${S.from}">${esc(w[S.from])}</span><span class="soft">${tr('flip')}</span></button>`;
+  $('flip').onclick=()=>{if(S.state!=='ask')return;S.state='flip';$('flip').innerHTML=`<span class="soft">${esc(w[S.from])}</span><span class="w" lang="${S.to}">${esc(w[S.to])}</span>${w.nota?`<em>${esc(w.nota)}</em>`:''}`;if(S.to==='eu')say(w);
+    $('fb').innerHTML=`<div class="two"><button class="sec" id="no">${tr('no')}</button><button class="pri" id="yes">${tr('yes')}</button></div>`;$('no').onclick=()=>settle(false);$('yes').onclick=()=>settle(true);$('yes').focus()}}
+const sent=w=>`<div class="card"><span class="w sen" lang="eu">${esc(w.q).replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span><span class="soft">${esc(w.es)}</span></div>`;
+function gap(w){if(!w.o.length||S.game==='nnn'&&NS.mode[0]==='w'){S.g='type';
+    $('stage').innerHTML=sent(w)+`<form class="ans" id="tf"><input id="ti" lang="eu" aria-label="${tr('ans')}" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><button class="pri">${tr('check')}</button></form>`;
+    $('ti').focus();$('tf').onsubmit=e=>{e.preventDefault();const v=norm($('ti').value);if(S.state!=='ask'||!v)return;$('ti').readOnly=true;$('tf').lastElementChild.hidden=true;verdict(v===norm(w.a)||v===norm(w.eu),S.game!=='nnn')};return}
+  S.g='choice';
+  $('stage').innerHTML=sent(w)+`<div class="ans two">${shuf([...new Set([w.a,...w.o])]).map(x=>`<button data-c="${esc(x)}" lang="eu">${esc(x)}</button>`).join('')}</div>`;wire(w.a)}
+function choice(w){const t=S.to,seen=new Set([norm(w[t])]),o=[w];
+  for(const x of [...shuf(all().filter(x=>x.tema&&x.tema===w.tema)),...shuf(all())]){if(o.length>3)break;if(!seen.has(norm(x[t]))&&norm(x[S.from])!==norm(w[S.from])){seen.add(norm(x[t]));o.push(x)}}
+  $('stage').innerHTML=q(w,tr('how2',S.to))+`<div class="ans">${shuf(o).map(x=>`<button data-c="${esc(x.id)}" lang="${t}">${esc(x[t])}</button>`).join('')}</div>`;
+  wire(w.id)}
+function wire(good){document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(S.state!=='ask')return;const ok=b.dataset.c===good;
+    document.querySelectorAll('[data-c]').forEach(c=>{c.disabled=true;if(c.dataset.c===good)c.className='good'});if(!ok)b.className='bad';verdict(ok)})}
+function type(w){$('stage').innerHTML=q(w,tr('write',S.to))+`<form class="ans" id="tf"><input id="ti" lang="${S.to}" aria-label="${tr('ans')}" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><button class="pri">${tr('check')}</button></form>`;
+  $('ti').focus();$('tf').onsubmit=e=>{e.preventDefault();if(S.state!=='ask')return;const v=$('ti').value,n=S.to==='es'?art:norm;if(!n(v))return;
+    $('ti').readOnly=true;$('tf').lastElementChild.hidden=true;verdict([w[S.to],...alts(w[S.to])].some(x=>n(x)===n(v)),true)}}
+function letters(w,t){const ch=[...t].filter(c=>c!==' ');let m;do m=shuf(ch.map((c,i)=>i));while(m.map(i=>ch[i]).join('')===ch.join(''));const out=[];
+  $('stage').innerHTML=q(w,tr('order'))+'<div class="tiles out" id="to"></div><div class="tiles" id="ts"></div>';
+  const draw=()=>{const b=(i,k)=>`<button data-${k}="${i}" lang="eu">${esc(ch[i])}</button>`;$('to').innerHTML=out.map(i=>b(i,'o')).join('');$('ts').innerHTML=m.filter(i=>!out.includes(i)).map(i=>b(i,'i')).join('')};
+  draw();$('stage').onclick=e=>{const b=e.target.closest('button');if(!b||S?.state!=='ask'||S.g!=='letters')return;
+    if(b.dataset.i)out.push(+b.dataset.i);else if(b.dataset.o)out.splice(out.indexOf(+b.dataset.o),1);else return;draw();
+    if(out.length===ch.length)verdict(out.map(i=>ch[i]).join('')===ch.join(''))}}
+function verdict(ok,typed){const w=S.w;S.state='shown';S.ok=ok;say(w);
+  $('fb').innerHTML=`<strong style="color:var(${ok?'--ok':'--redt'})">${tr(ok?'good':'bad')}</strong><p><b lang="eu">${esc(w.eu)}</b> = ${esc(w.es)}${w.nota?`<br><em>${esc(w.nota)}</em>`:''}</p><div class="row"><button class="pri" id="nx">${tr('next')}</button>${!ok&&typed?`<button class="sec" id="fix">${tr('accept')}</button>`:''}</div>`;
+  $('nx').onclick=()=>settle(ok);if($('fix'))$('fix').onclick=()=>settle(true);$('nx').focus()}
+function settle(ok){if(!S||S.state==='done')return;S.state='done';const id=S.q.shift();S.gram?ggrade(id,ok):grade(id,ok);
+  if(ok)S.done++;else{S.miss.add(id);S.q.splice(Math.min(3,S.q.length),0,id)}next()}
+function pairs(){const ws=S.q.map(word).filter(Boolean);S.n=ws.length;let a=null,b=null;const bad=new Set;bar();$('fb').innerHTML='';
+  const c=(k,arr)=>`<div>${shuf(arr).map(w=>`<button data-k="${k}" data-id="${esc(w.id)}" lang="${k}">${esc(w[k])}</button>`).join('')}</div>`;
+  $('stage').innerHTML='<h2>'+tr('join')+'</h2><div class="ans two">'+c('eu',ws)+c('es',ws)+'</div>';
+  $('stage').onclick=e=>{const x=e.target.closest('[data-k]');if(!x||x.disabled||S?.game!=='pairs')return;
+    document.querySelectorAll('.bad').forEach(n=>n.className='');
+    if(x.dataset.k==='eu'){if(a)a.className='';a=x}else{if(b)b.className='';b=x}x.className='on';if(!a||!b)return;
+    const w=word(a.dataset.id),v=word(b.dataset.id);
+    if(w&&v&&(w.id===v.id||norm(w.es)===norm(v.es))){a.className=b.className='good';a.disabled=b.disabled=true;S.done++;const ok=!bad.has(w.id);if(!ok)S.miss.add(w.id);grade(w.id,ok);bar();if(S.done===S.n)setTimeout(()=>S?.game==='pairs'&&end(),500)}
+    else{a.className=b.className='bad';if(w)bad.add(w.id)}a=b=null}}
+function end(){const m=[...S.miss].map(item).filter(Boolean),g=S.game,n=S.n;bar();$('stage').onclick=null;S.state='end';
+  $('stage').innerHTML=`<div class="card"><span class="w">${m.length?'Ondo!':'Bikain!'}</span><span>${tr('firstTry',n-m.length,n)}</span></div>${m.length?'<h2>'+tr('insist')+'</h2><ul class="list">'+m.map(w=>`<li><div><span class="w" lang="eu">${esc(w.eu)}</span><br>${esc(w.es)}</div></li>`).join('')+'</ul>':''}`;
+  $('fb').innerHTML=`<div class="row">${m.length&&(g!=='pairs'||m.length>1)?`<button class="pri" id="re">${tr('redo')}</button>`:''}<button class="sec" id="more">${tr('more')}</button><button class="sec" id="bk">${tr('back')}</button></div>`;
+  if($('re'))$('re').onclick=()=>start(g,m.map(w=>w.id));$('more').onclick=()=>g==='mix'&&!dueOf(pool()).length?go('home'):start(g);$('bk').onclick=()=>go(g==='nnn'?'nnn':g==='mine'?'frases':'home')}
+
+/* voz: solo si el aparato tiene una voz en euskera */
+const findVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^(eu|baq|eus)\b/i.test(v.lang))||null;if(voice&&view==='words')list()}catch{}};
+try{findVoice();speechSynthesis.addEventListener('voiceschanged',findVoice)}catch{}
+function say(w){if(!voice||!w)return;try{const u=new SpeechSynthesisUtterance(w.eu);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+
+/* eventos */
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)};
+$('wins').onclick=e=>{const b=e.target.closest('[data-game]');if(b&&!b.disabled)b.dataset.game==='nnn'?go('nnn'):start(b.dataset.game)};
+$('door').onclick=()=>{if(!W.size){go('words');$('feu').focus()}else if(dueOf(pool()).length)start('mix');else start(pool().length>3?'choice':'flash')};
+$('quit').onclick=()=>go(S?.game==='nnn'?'nnn':S?.game==='mine'?'frases':'home');
+try{NS={...NS,...JSON.parse(L.get(KEY+'-nnn')||'{}')}}catch{}
+for(const [i,k,multi] of [['nsys','sys',1],['nten','ten',1],['nmode','mode',0],['nper','per',0]])$(i).onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;
+  if(k==='per')NS.per=!nPers();else if(!multi)NS[k]=[v];else{const n=NS[k].includes(v)?NS[k].filter(x=>x!==v):[...NS[k],v];if(!n.length)return;NS[k]=['nk','ni','nnn','p','i'].filter(x=>n.includes(x))}
+  L.set(KEY+'-nnn',JSON.stringify(NS));tabs()};
+$('nori').onchange=tabs;$('ngo').onclick=()=>start('nnn');$('pack').onclick=pack;
+$('lv').insertAdjacentHTML('beforeend',LEVELS.map(l=>`<button data-lv="${l}">${l}</button>`).join(''));
+{const v=(L.get(KEY+'-lv')||'').split(',').filter(l=>LEVELS.includes(l));if(v.length)LV=v}
+$('lv').onclick=e=>{const l=e.target.closest('button')?.dataset.lv;if(!l)return;const n=LEVELS.filter(x=>x===l?!LV.includes(x):LV.includes(x));if(n.length){LV=n;L.set(KEY+'-lv',LV.join());home()}};
+$('dir').value=L.get(KEY+'-dir')||'mix';$('dir').onchange=()=>L.set(KEY+'-dir',$('dir').value);$('tema').onchange=home;
+$('q').oninput=$('sort').onchange=list;
+const formT=()=>{chips('flv',WL);$('fh').textContent=tr(edit?'fixW':'newW');$('fsave').textContent=tr(edit?'saveC':'save');$('fcancel').hidden=!edit};
+function clearForm(){edit=null;for(const f of ['feu','fes','fnota'])$(f).value='';formT()}
+$('flv').onclick=e=>{const l=e.target.closest('button')?.dataset.v;if(l){WL=flip(WL,l);chips('flv',WL)}};
+$('fcancel').onclick=()=>{clearForm();$('ftema').value=''};
+$('add').onsubmit=e=>{e.preventDefault();if(!ready)return toast(tr('hold'));
+  const eu=$('feu').value.trim(),es=$('fes').value.trim(),tema=$('ftema').value.trim(),nota=$('fnota').value.trim();if(!eu||!es)return;if(!WL.length)return toast(tr('lvNeed'));
+  const dup=all().find(w=>norm(w.eu)===norm(eu)&&w.id!==edit);if(dup)return toast(tr('dup',dup.eu,dup.es));
+  const old=edit&&word(edit);put(old?edit:newId(),old?{...old,eu,es,tema,nota,lv:[...WL],...(old.src?{ed:true}:{})}:fresh(eu,es,tema,nota,[...WL]));toast(tr('saved',eu));clearForm();render();$('feu').focus()};
+$('bulkgo').onclick=()=>WL.length?impBox('bulk','bulkgo','format',WL):toast(tr('lvNeed'));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ex'){b.disabled=true;pack()}
+  if(b.dataset.del)del(b.dataset.del);if(b.dataset.say)say(word(b.dataset.say));
+  if(b.dataset.ed){const w=word(b.dataset.ed);if(!w)return;go('words');edit=w.id;$('feu').value=w.eu;$('fes').value=w.es;$('ftema').value=w.tema||'';$('fnota').value=w.nota||'';WL=[...w.lv];formT();$('feu').focus()}});
+/* copia completa: palabras, frases, progreso y ajustes */
+const backup=()=>'HITZEZ-HITZ-COPIA '+JSON.stringify({v:1,at:Date.now(),W:[...W],G,MF:[...MF],lv:LV,ns:NS});
+const bkDone=()=>{L.set(KEY+'-bk',String(Date.now()));if(noteK==='bkOld')note('')};
+$('bkcopy').onclick=()=>{const t=backup();navigator.clipboard.writeText(t).then(()=>{bkDone();toast(tr('bkOk'))},()=>{$('bkin').value=t;$('bkin').focus();$('bkin').select();toast(tr('copyX'))})};
+$('bkgo').onclick=async()=>{if(!ready)return toast(tr('hold'));let d;try{const t=$('bkin').value;d=JSON.parse(t.slice(t.indexOf('{')))}catch{}
+  if(!d||!Array.isArray(d.W)||!Array.isArray(d.MF))return toast(tr('bkBad'));$('bkgo').disabled=true;let w=0,f=0;
+  const byEu=new Map(all().map(x=>[norm(x.eu),x.id]));
+  for(const [id,x] of d.W){if(!x?.eu)continue;if(!await put(byEu.get(norm(x.eu))||id,{...x}))break;w++}
+  const fk=x=>norm(x.eu)+'|'+norm(x.a),byF=new Map([...MF].map(([id,x])=>[fk(x),id]));
+  for(const [id,x] of d.MF){if(!x?.q)continue;const k=byF.get(fk(x))||id;MF.set(k,{...x});await saveF(k);f++}
+  if(d.G&&typeof d.G==='object'){G={...G,...d.G,H:{...G.H,...d.G.H}};for(const k of Object.keys(d.G))saveG(k)}
+  if(Array.isArray(d.lv)&&d.lv.length){LV=d.lv.filter(l=>LEVELS.includes(l));L.set(KEY+'-lv',LV.join())}
+  if(d.ns)try{NS={...NS,...d.ns};L.set(KEY+'-nnn',JSON.stringify(NS))}catch{}
+  $('bkgo').disabled=false;$('bkin').value='';render();toast(tr('bkRes',w,f))};
+document.addEventListener('keydown',e=>{if(view!=='play'||S?.state!=='ask'||S.g!=='choice'||S.game==='pairs')return;document.querySelectorAll('[data-c]')[+e.key-1]?.click()});
+
+/* arranque */
+const note=k=>{noteK=k;$('note').textContent=k?tr(k):'';$('note').hidden=!k};
+function setLang(l){LG=TX[l]?l:'es';document.documentElement.lang=LG;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.a)));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=tr(e.dataset.p));
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LG));$('toast').hidden=true;formT();fT();note(noteK);render()}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b){L.set(KEY+'-lang',b.dataset.l);setLang(b.dataset.l)}};
+function goLocal(){off?.();off=null;goff?.();goff=null;foff?.();foff=null;local=ready=true;try{W=new Map(JSON.parse(L.get(KEY)||'[]'));G=JSON.parse(L.get(KEY+'-gram')||'{}');MF=new Map(JSON.parse(L.get(KEY+'-fr')||'[]'))}catch{}note('local');const n=deliver();render();if(n)toast(tr('shNew',n))}
+/* cada palabra compartida se entrega una sola vez: si alguien la borra, no vuelve */
+function deliver(){let got=[];try{got=JSON.parse(L.get(KEY+'-sh')||'[]')}catch{}
+  const seen=new Set(got),have=new Set(all().map(w=>norm(w.eu)));let n=0;
+  for(const l of SHARED.split('\n')){const q=lvSplit(l),[eu,es]=q[0].split('='),k=norm(eu),lv=q.lv||[];if(seen.has(k)){const w=all().find(x=>norm(x.eu)===k);if(w&&!w.lv.length&&lv.length){const {id,...d}=w;W.set(id,{...d,lv});got=null}continue}seen.add(k);if(!have.has(k)){W.set(newId(),fresh(eu,es,tr('shT'),'',lv));n++}}
+  if(!got||seen.size!==got.length){L.set(KEY,JSON.stringify([...W]));L.set(KEY+'-sh',JSON.stringify([...seen]))}return n}
+/* palabras y frases de la hoja de Google (config.js) y de la lista fija SHARED */
+const CFG=window.HITZEZ_CONFIG||{};
+function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+function sheetRows(text){const R=csv(text).filter(r=>r.some(x=>x.trim()));if(R.length<1)return null;
+  const H=R[0].map(h=>norm(h)),col=(...ks)=>H.findIndex(h=>ks.some(k=>h.includes(k)));
+  const ce=col('euskera','euskara'),cs=col('castellano','gaztelania','espanol'),cl_=col('nivel','maila'),cj=col('juego','jokoa'),co=col('falsa','okerr'),cn=col('nota','ohar'),ct=col('tema','gaia'),cp=col('publicar','argitara');
+  if(ce<0||cs<0)return null;const g=(r,c)=>c<0?'':String(r[c]??'').trim();
+  return R.slice(1).filter(r=>cp<0||/^(s[ií]|si|x|true|verdadero|1|bai|ok)$/i.test(g(r,cp))).map(r=>({eu:g(r,ce),es:g(r,cs),lv:LEVELS.filter(l=>g(r,cl_).toUpperCase().includes(l)),k:/verb|adi/i.test(g(r,cj))?'a':'d',o:g(r,co),nota:g(r,cn),tema:g(r,ct)})).filter(x=>x.eu&&x.es)}
+const fixed=()=>SHARED.split('\n').map(l=>{const q=lvSplit(l),[eu,es]=q[0].split('=');return {eu,es,lv:q.lv||[],k:'d',o:'',nota:'',tema:''}});
+const hashOf=x=>[x.es,x.lv.join(' '),x.k,x.o,x.nota,x.tema].join('|');
+function sync(items,full){let seen;try{seen=new Set(JSON.parse(L.get(KEY+'-sh')||'[]'))}catch{seen=new Set}
+  const keys=new Set(),n0=seen.size;let add=0,chg=0,del=0;
+  for(const x of items){const m=x.eu.match(/^([^[]*)\[([^\]]+)\](.*)$/);
+    if(m){const a=m[2].trim(),eu=(m[1]+a+m[3]).trim(),k='f:'+norm(eu)+'|'+norm(a),h=hashOf(x);keys.add(k);
+      const d={eu,q:(m[1]+'___'+m[3]).trim(),a,es:x.es,o:fSpl(x.o).filter(y=>norm(y)!==norm(a)).slice(0,3),k:x.k,nota:x.nota,lv:x.lv,src:'sh',sh:h};
+      const hit=[...MF].find(([,y])=>norm(y.eu)+'|'+norm(y.a)===k.slice(2));
+      if(!hit){if(!seen.has(k)){MF.set(newId(),{...d,at:Date.now()+add});add++;seen.add(k)}}
+      else if(hit[1].src==='sh'&&!hit[1].ed&&hit[1].sh!==h){MF.set(hit[0],{...hit[1],...d});chg++}
+      continue}
+    const k=norm(x.eu),h=hashOf(x);keys.add(k);const w=all().find(y=>norm(y.eu)===k);
+    if(!w){if(!seen.has(k)){W.set(newId(),{...fresh(x.eu,x.es,x.tema||tr('shT'),x.nota,x.lv),src:'sh',sh:h,at:Date.now()+add});add++;seen.add(k)}}
+    else{const {id,...d}=w;if(d.src==='sh'&&!d.ed&&d.sh!==h){W.set(id,{...W.get(id),es:x.es,lv:x.lv,nota:x.nota,tema:x.tema||W.get(id).tema,sh:h});chg++}
+      else if(!d.src&&!W.get(id).lv?.length&&x.lv.length){W.set(id,{...W.get(id),lv:x.lv});chg++}
+      seen.add(k)}}
+  if(full){for(const [id,w] of [...W])if(w.src==='sh'&&!w.ed&&!keys.has(norm(w.eu))){W.delete(id);seen.delete(norm(w.eu));del++}
+    for(const [id,y] of [...MF]){const k='f:'+norm(y.eu)+'|'+norm(y.a);if(y.src==='sh'&&!y.ed&&!keys.has(k)){MF.delete(id);seen.delete(k);del++}}}
+  if(add||chg||del||seen.size!==n0){L.set(KEY,JSON.stringify([...W]));L.set(KEY+'-fr',JSON.stringify([...MF]));L.set(KEY+'-sh',JSON.stringify([...seen]))}
+  return {add,chg,del}}
+let lastSync=0;
+async function pull(){if(Date.now()-lastSync<120000)return;lastSync=Date.now();let rows=null;
+  if(CFG.hoja&&navigator.onLine!==false)try{const r=await fetch(CFG.hoja+(CFG.hoja.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(r.ok)rows=sheetRows(await r.text())}catch{}
+  const x=sync([...fixed(),...(rows||[])],!!rows);if(x.add||x.chg||x.del){render();if(x.add)toast(tr('shNew',x.add))}}
+function boot(){local=ready=true;try{W=new Map(JSON.parse(L.get(KEY)||'[]'));G=JSON.parse(L.get(KEY+'-gram')||'{}');MF=new Map(JSON.parse(L.get(KEY+'-fr')||'[]'))}catch{}
+  note('');render();pull();try{navigator.storage?.persist?.()}catch{}
+  const b=+(L.get(KEY+'-bk')||0);if(W.size>=10&&Date.now()-Math.max(b,+(L.get(KEY+'-first')||0))>14*864e5)note('bkOld');if(!L.get(KEY+'-first'))L.set(KEY+'-first',String(Date.now()));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+$('bkdown').hidden=false;
+$('bkdown').onclick=()=>{const t=backup(),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=`hitzez-hitz-copia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.txt`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkDone()};
+$('bkin').addEventListener('dragover',e=>e.preventDefault());
+setLang(L.get(KEY+'-lang')||(/^eu\b/i.test(navigator.language)?'eu':'es'));go('home');boot();
+}
+</script></body></html>
