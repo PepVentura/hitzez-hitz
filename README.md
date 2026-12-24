@@ -21,8 +21,8 @@ App para repasar euskera: palabras, frases de casos y verbos, y tablas de nor-no
 
 ## Cambiar la app
 
-1. Edita `index.html`.
-2. En `sw.js`, sube el número de `VERSION` (por ejemplo, de `hitzez-v2` a `hitzez-v3`). Así los aparatos descargan la versión nueva.
+1. Edita `index.html`. Sube el número de `APPV` y añade una entrada arriba de `CHANGES`, en castellano y en euskera: es lo que se ve al pulsar el número de versión, junto al título.
+2. En `sw.js`, sube el número de `VERSION` (por ejemplo, de `hitzez-v3` a `hitzez-v4`). Así los aparatos descargan la versión nueva.
 3. Sube los dos archivos. Cada uno recibe el cambio la próxima vez que abra la app con internet.
 
 Para cambiar la hoja de palabras, edita el enlace de `config.js`. Tiene que ser el enlace de **Archivo → Compartir → Publicar en la web**, en formato CSV y de la pestaña **Palabras**.
