@@ -2,7 +2,7 @@
 
 ## Qué es Hitzez hitz
 
-Hitzez hitz es una app gratuita para repasar euskera: vocabulario, frases de casos y verbos, y las tablas de nor-nori-nork. Se instala desde el navegador en Android, Windows e iPhone, funciona sin conexión y no pide cuenta ni contraseña.
+Hitzez hitz es una app gratuita para repasar euskera: vocabulario, frases de casos y verbos, el sentido de los complementos, la tabla de declinación, las tablas de nor-nori-nork y el paso del presente al pasado. Se instala desde el navegador en Android, Windows e iPhone, funciona sin conexión y no pide cuenta ni contraseña.
 
 - **Enlace de la app:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 - **Tus datos:** tus palabras y tu progreso se guardan solo en tu aparato. El móvil y el ordenador llevan cada uno su propia lista.
@@ -24,7 +24,7 @@ En Android el icono aparece en el cajón de aplicaciones y a menudo en la últim
 
 1. **Elige el idioma** de los menús con **ES | EU**, arriba a la derecha.
 2. **Marca tu nivel** en la portada: **A1, A2, B1** o **B2**. Puedes marcar varios a la vez. Los juegos solo usan las palabras y frases de los niveles marcados.
-3. **Consigue tus primeras palabras.** Al abrir la app por primera vez llegan solas las palabras compartidas por la profesora. También puedes ir a **Palabras** y pulsar **Añadir 10 palabras de mi nivel**, o apuntar las tuyas.
+3. **Consigue tus primeras palabras.** Al abrir la app por primera vez llegan solas las palabras compartidas por la profesora. También puedes ir a **Palabras** y pulsar **Añadir 10 palabras de cada nivel**, o apuntar las tuyas.
 4. **Pulsa Repaso de hoy**, la puerta grande del caserío, y empieza a practicar.
 
 ## Jugar
@@ -46,9 +46,10 @@ La portada es un caserío: cada ventana es un juego y la puerta es el repaso del
 | Parejas | Unes cada palabra con su traducción. |
 | Escribe | Escribes la traducción de memoria. Los acentos y los artículos «el, la» no cuentan. |
 | Letras | Ordenas las letras desordenadas de la palabra en euskera. |
-| Casos | Completas frases con la declinación correcta. |
+| Casos | Completas frases con la declinación correcta. Abre una pantalla con la tabla de declinación. |
 | Verbos | Completas frases con la forma verbal correcta. |
-| Tablas | Practicas nor-nork, nor-nori y nor-nori-nork. Tiene su propia pantalla. |
+| Sentido | Dos juegos: dices qué expresa la parte marcada de la frase, o eliges la terminación que falta. Tiene su propia pantalla. |
+| Tablas | Practicas nor-nork, nor-nori y nor-nori-nork, y el paso del presente al pasado. Tiene su propia pantalla. |
 
 **Repaso de hoy y repetición espaciada**
 
@@ -72,7 +73,7 @@ En **Palabras** apuntas el vocabulario que quieres interiorizar.
 - **Editar:** cambia la palabra, la traducción o el nivel. El progreso se mantiene.
 - **Borrar:** quita la palabra. Durante unos segundos aparece **Deshacer**.
 - **Oír:** solo sale si tu aparato tiene una voz en euskera. En Android, mira «Voz en euskera en Android», aquí debajo.
-- **Añadir 10 palabras de mi nivel:** añade vocabulario sugerido de los niveles marcados.
+- **Añadir 10 palabras de cada nivel:** añade 10 palabras de la app de cada nivel marcado, sin repetir. Hay 40 por nivel. Si con tus niveles faltan palabras para jugar, el mismo botón aparece en la portada, debajo de las ventanas.
 - **Añadir muchas de golpe:** pega una por línea, como `mendia = la montaña`. Van al nivel marcado en el formulario, salvo que la línea lleve el suyo al final: `behia = vaca | B2`.
 - **Buscar y ordenar:** por fecha, alfabético, las que más fallas o las que no tienen nivel.
 
@@ -96,7 +97,7 @@ Con AhoTTS como motor preferido, las demás apps del móvil también leerán con
 
 ## Frases
 
-Las frases con hueco salen en los juegos **Casos** y **Verbos**. La app trae 96, de A1 a B2, y puedes añadir las tuyas.
+Las frases con hueco salen en los juegos **Casos** y **Verbos**. La app trae 126, de A1 a B2, y puedes añadir las tuyas.
 
 **Escribir una frase tuya**
 
@@ -117,6 +118,21 @@ Abajo del todo, en **Frases de la app**, están las de los niveles marcados:
 - **Ocultar:** deja de salir. Puedes volver a mostrarla cuando quieras.
 
 Para añadir muchas de golpe, pega una por línea con la palabra oculta entre corchetes: `Nerea [eskolatik] dator. = Nerea viene de la escuela. | eskolan, eskolako`
+
+## Casos y tabla de declinación
+
+La ventana **Casos** abre una pantalla con el botón **Practicar 10 frases** y, debajo, la **tabla de declinación**: los 15 casos (NOR, NORK, NORI, NOREN, NOREKIN, NORENTZAT, ZEREZ, NORENGATIK, ZERIK, NORTZAT, NON, NONDIK, NORA, NORAINO y NORANTZ) en singular, plural y mugagabea, con la terminación y un ejemplo con *etxe*.
+
+Las frases de Casos cubren todos los casos de la tabla. En A1 y A2 hay plurales (*lagunak*, *mendietan*); en B1 y B2, mugagabea (*zenbat herritan*, *hainbat adituren*).
+
+## Sentido de los complementos
+
+La ventana **Sentido** abre una pantalla con dos juegos:
+
+- **¿Qué expresa?:** una parte de la frase sale marcada y eliges qué dice: lugar, tiempo, causa, finalidad, condición, hábito, compañía, medio…
+- **Elige la terminación:** la frase sale con un hueco y su traducción, y eliges la terminación que falta, como *-teko*, *-tzen* o *-tik*.
+
+Debajo está **Cómo se forma cada categoría**, con la terminación de cada una y ejemplos. Al final, el botón **Ver tabla de declinación** lleva a la tabla de Casos.
 
 ## Tablas nor-nori-nork
 
@@ -139,9 +155,15 @@ Para cada grupo y tiempo hay una fórmula y una tabla de piezas con colores: ver
 
 Debajo están todas las formas. En verde, las que ya aciertas; subrayadas, las que has fallado. En Nor-nori-nork puedes elegir el NORI de la tabla con el desplegable.
 
+**Del presente al pasado**
+
+Pensado para quien ya habla en presente. Sale una frase en presente, debajo la misma en pasado con un hueco, y eliges la forma que falta: *Amak deitu nau* → *Atzo amak deitu ninduen*. Hay 40 frases de A1 a B2, con izan, ukan, nor-nori, nor-nori-nork y los verbos sintéticos más usados.
+
+Debajo del botón están las reglas que siempre se repiten (la persona va delante, la *-(e)n* final, NORK pasa delante…) y las formas de *izan, ukan, egon, joan, etorri, ibili, jakin* y *eduki*.
+
 ## Progreso y copia de seguridad
 
-En **Progreso** ves cuántas palabras tienes interiorizadas, cuántas hay en cada escalón, cómo vas en las frases de cada nivel y en cada tabla, y las palabras que más se te resisten.
+En **Progreso** ves cuántas palabras tienes interiorizadas, cuántas hay en cada escalón, cómo vas en cada nivel en Casos, Verbos, Sentido, Elige la terminación y Al pasado, cómo vas en cada tabla, y las palabras que más se te resisten.
 
 **Haz una copia de seguridad cada pocas semanas.** Si borras los datos del navegador o desinstalas la app, tu lista se pierde. La app te avisa si pasan más de dos semanas sin copia.
 
@@ -167,14 +189,15 @@ Este envío no lleva el progreso. Para pasarlo todo, usa la copia de seguridad.
 
 ## Sin conexión, actualizaciones y problemas frecuentes
 
-La app funciona sin internet después de abrirla una vez con conexión. Con internet recibe sola las palabras nuevas de la profesora y las versiones nuevas de la app, sin reinstalar nada.
+La app funciona sin internet después de abrirla una vez con conexión. Con internet recibe sola las palabras nuevas de la profesora y las versiones nuevas de la app, sin reinstalar nada. El número junto al título, como v1.10, es la versión: púlsalo para ver qué ha cambiado en cada una.
 
 | Problema | Qué hacer |
 | --- | --- |
 | No veo la opción de instalar en Android | Abre el enlace escribiéndolo en Chrome y busca **Instalar** en el menú **⋮**. |
 | No encuentro el icono | Mira en la última página de la pantalla de inicio o en el cajón de aplicaciones. |
 | No me llegan las palabras de la profesora | Abre la app con internet y espera unos minutos: Google tarda en actualizar la hoja. Revisa que tienes marcado su nivel. |
-| Un juego sale gris | Faltan palabras de los niveles o del tema elegidos: añade más o marca otro nivel. |
+| Un juego sale gris | Faltan palabras de los niveles o del tema elegidos: pulsa Añadir 10 palabras de cada nivel o marca otro nivel. |
 | Me sale una palabra que no es de mi nivel | No tiene nivel. Búscala con el orden «Sin nivel primero» y edítala. |
 | Cambié de móvil o borré los datos | Restaura tu última copia en **Progreso → Copia de seguridad**. |
+| No veo lo nuevo de una versión | Mira el número junto al título. Si no es el último, cierra la app del todo y ábrela con internet, dos veces si hace falta. |
 | Una forma o una traducción está mal | Corrígela con **Editar**, o avísale a la profesora si viene de su hoja. |

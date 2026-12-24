@@ -2,7 +2,7 @@
 
 ## Zer da Hitzez hitz
 
-Hitzez hitz euskara errepasatzeko doako aplikazioa da: hiztegia, kasuen eta aditzen esaldiak, eta nor-nori-nork taulak. Nabigatzailetik instalatzen da Androiden, Windowsen eta iPhonen, konexiorik gabe dabil, eta ez du konturik edo pasahitzik eskatzen.
+Hitzez hitz euskara errepasatzeko doako aplikazioa da: hiztegia, kasuen eta aditzen esaldiak, osagarrien zentzua, deklinabide-taula, nor-nori-nork taulak eta orainalditik iraganerako bidea. Nabigatzailetik instalatzen da Androiden, Windowsen eta iPhonen, konexiorik gabe dabil, eta ez du konturik edo pasahitzik eskatzen.
 
 - **Aplikazioaren esteka:** [pepventura.github.io/hitzez-hitz](https://pepventura.github.io/hitzez-hitz/)
 - **Zure datuak:** zure hitzak eta aurrerapena zure gailuan bakarrik gordetzen dira. Mugikorrak eta ordenagailuak bakoitzak bere zerrenda dute.
@@ -24,7 +24,7 @@ Androiden, ikonoa aplikazioen tiraderan agertzen da, eta askotan hasierako panta
 
 1. **Aukeratu menuen hizkuntza** **ES | EU** botoiarekin, goian eskuinean.
 2. **Markatu zure maila** azalean: **A1, A2, B1** edo **B2**. Bat baino gehiago marka ditzakezu. Jokoek markatutako mailetako hitzak eta esaldiak bakarrik erabiltzen dituzte.
-3. **Lortu zure lehen hitzak.** Aplikazioa lehen aldiz irekitzean, irakasleak partekatutako hitzak berez iristen dira. **Hitzak** atalean **Gehitu nire mailako 10 hitz** ere saka dezakezu, edo zureak idatzi.
+3. **Lortu zure lehen hitzak.** Aplikazioa lehen aldiz irekitzean, irakasleak partekatutako hitzak berez iristen dira. **Hitzak** atalean **Gehitu maila bakoitzeko 10 hitz** ere saka dezakezu, edo zureak idatzi.
 4. **Sakatu Gaurko errepasoa**, baserriaren ate handia, eta hasi lantzen.
 
 ## Jolastu
@@ -46,9 +46,10 @@ Azala baserri bat da: leiho bakoitza joko bat da, eta atea eguneko errepasoa.
 | Bikoteak | Hitz bakoitza bere itzulpenarekin lotu. |
 | Idatzi | Itzulpena buruz idatzi. Azentuek eta «el, la» artikuluek ez dute axola. |
 | Letrak | Euskarazko hitzaren letra nahasiak ordenatu. |
-| Kasuak | Esaldiak deklinabide zuzenarekin osatu. |
+| Kasuak | Esaldiak deklinabide zuzenarekin osatu. Deklinabide-taula duen pantaila bat irekitzen du. |
 | Aditzak | Esaldiak aditz-forma zuzenarekin osatu. |
-| Taulak | Nor-nork, nor-nori eta nor-nori-nork landu. Bere pantaila du. |
+| Taulak | Nor-nork, nor-nori eta nor-nori-nork landu, eta orainalditik iraganera pasatu. Bere pantaila du. |
+| Zentzua | Bi joko: esaldiko zati markatuak zer adierazten duen esan, edo falta den bukaera aukeratu. Bere pantaila du. |
 
 **Gaurko errepasoa eta errepikapen tartekatua**
 
@@ -72,7 +73,7 @@ Txanda bakoitzaren amaieran huts egindakoak ikusten dituzu, eta errepika ditzake
 - **Editatu:** aldatu hitza, itzulpena edo maila. Aurrerapena mantentzen da.
 - **Ezabatu:** kendu hitza. Segundo batzuetan **Desegin** agertzen da.
 - **Entzun:** euskarazko ahots bat aukeratuta dagoenean bakarrik agertzen da. Ikus behean «Euskarazko ahotsa Androiden».
-- **Gehitu nire mailako 10 hitz:** markatutako mailetako hiztegi gomendatua gehitzen du.
+- **Gehitu maila bakoitzeko 10 hitz:** aplikazioaren 10 hitz gehitzen ditu markatutako maila bakoitzeko, errepikatu gabe. 40 daude maila bakoitzeko. Zure mailekin jolasteko hitzak falta badira, botoi bera azalean agertzen da, leihoen azpian.
 - **Gehitu asko batera:** itsatsi bat lerro bakoitzeko, adibidez `mendia = la montaña`. Formularioan markatutako mailara joaten dira, lerroak bere maila amaieran ez badu: `behia = vaca | B2`.
 - **Bilatu eta ordenatu:** dataren arabera, alfabetikoki, huts gehien dituztenak edo mailarik gabekoak lehenik.
 
@@ -94,7 +95,7 @@ Ahots bat aukeratuta, **Hitzak** atalean **Entzun** botoia agertzen da, eta joko
 
 ## Esaldiak
 
-Hutsunedun esaldiak **Kasuak** eta **Aditzak** jokoetan agertzen dira. Aplikazioak 96 ditu, A1etik B2ra, eta zureak ere gehi ditzakezu.
+Hutsunedun esaldiak **Kasuak** eta **Aditzak** jokoetan agertzen dira. Aplikazioak 126 ditu, A1etik B2ra, eta zureak ere gehi ditzakezu.
 
 **Zure esaldi bat idaztea**
 
@@ -115,6 +116,21 @@ Behean, **Aplikazioaren esaldiak** atalean, markatutako mailetakoak daude:
 - **Ezkutatu:** ez da gehiago agertzen. Nahi duzunean **Erakutsi** dezakezu berriro.
 
 Asko batera gehitzeko, itsatsi bat lerro bakoitzeko, ezkutuko hitza kortxete artean: `Nerea [eskolatik] dator. = Nerea viene de la escuela. | eskolan, eskolako`
+
+## Kasuak eta deklinabide-taula
+
+**Kasuak** leihoak pantaila bat irekitzen du **Landu 10 esaldi** botoiarekin eta, azpian, **deklinabide-taula**rekin: 15 kasuak (NOR, NORK, NORI, NOREN, NOREKIN, NORENTZAT, ZEREZ, NORENGATIK, ZERIK, NORTZAT, NON, NONDIK, NORA, NORAINO eta NORANTZ) singularrean, pluralean eta mugagabean, bukaerarekin eta *etxe* hitzarekin egindako adibide batekin.
+
+Kasuak jokoko esaldiek taulako kasu guztiak lantzen dituzte. A1 eta A2 mailetan pluralak daude (*lagunak*, *mendietan*); B1 eta B2 mailetan, mugagabea (*zenbat herritan*, *hainbat adituren*).
+
+## Osagarrien zentzua
+
+**Zentzua** leihoak bi joko dituen pantaila bat irekitzen du:
+
+- **Zer adierazten du?:** esaldiaren zati bat markatuta agertzen da, eta zer adierazten duen aukeratzen duzu: lekua, denbora, kausa, helburua, baldintza, ohitura, konpainia, bidea…
+- **Aukeratu bukaera:** esaldia hutsune batekin eta bere itzulpenarekin agertzen da, eta falta den bukaera aukeratzen duzu, *-teko*, *-tzen* edo *-tik* adibidez.
+
+Azpian **Nola osatzen da kategoria bakoitza** dago, kategoria bakoitzaren bukaerarekin eta adibideekin. Amaieran, **Ikusi deklinabide-taula** botoiak Kasuak ataleko taulara eramaten zaitu.
 
 ## Nor-nori-nork taulak
 
@@ -137,9 +153,15 @@ Sail eta aldi bakoitzerako formula bat eta koloretako piezen taula bat daude: be
 
 Azpian forma guztiak daude. Berdez, dagoeneko asmatzen dituzunak; azpimarratuta, huts egin dituzunak. Nor-nori-nork sailean, taulako NORI hautatzailearekin aukeratu dezakezu.
 
+**Orainalditik iraganera**
+
+Orainaldian badakienarentzat pentsatuta dago. Esaldi bat orainaldian agertzen da, azpian bera iraganean hutsune batekin, eta falta den forma aukeratzen duzu: *Amak deitu nau* → *Atzo amak deitu ninduen*. 40 esaldi daude A1etik B2ra: izan, ukan, nor-nori, nor-nori-nork eta aditz trinko erabilienak.
+
+Botoiaren azpian beti errepikatzen diren arauak daude (pertsona aurrean doa, amaierako *-(e)n*, NORK aurrera doa…) eta *izan, ukan, egon, joan, etorri, ibili, jakin* eta *eduki* aditzen formak.
+
 ## Aurrerapena eta segurtasun-kopia
 
-**Aurrerapena** atalean ikusten duzu zenbat hitz dituzun barneratuta, zenbat dauden maila bakoitzean, nola zoazen maila bakoitzeko esaldietan eta taula bakoitzean, eta gehien kostatzen zaizkizun hitzak.
+**Aurrerapena** atalean ikusten duzu zenbat hitz dituzun barneratuta, zenbat dauden maila bakoitzean, nola zoazen maila bakoitzean Kasuak, Aditzak, Zentzua, Aukeratu bukaera eta Iraganera jokoetan, nola zoazen taula bakoitzean, eta gehien kostatzen zaizkizun hitzak.
 
 **Egin segurtasun-kopia bat aste gutxi batzuetan behin.** Nabigatzailearen datuak ezabatzen badituzu edo aplikazioa desinstalatzen baduzu, zure zerrenda galtzen da. Aplikazioak abisua ematen du bi aste baino gehiago kopiarik gabe igarotzen badira.
 
@@ -165,15 +187,16 @@ Bidalketa honek ez du aurrerapena eramaten. Dena pasatzeko, erabili segurtasun-k
 
 ## Konexiorik gabe, eguneraketak eta ohiko arazoak
 
-Aplikazioak interneterik gabe funtzionatzen du, behin konexioarekin ireki ondoren. Interneterekin, irakaslearen hitz berriak eta aplikazioaren bertsio berriak berez jasotzen ditu, ezer berriro instalatu gabe.
+Aplikazioak interneterik gabe funtzionatzen du, behin konexioarekin ireki ondoren. Interneterekin, irakaslearen hitz berriak eta aplikazioaren bertsio berriak berez jasotzen ditu, ezer berriro instalatu gabe. Izenburuaren ondoko zenbakia, v1.10 adibidez, bertsioa da: sakatu bertsio bakoitzean zer aldatu den ikusteko.
 
 | Arazoa | Zer egin |
 | --- | --- |
 | Ez dut instalatzeko aukera ikusten Androiden | Ireki esteka Chrome-n idatzita eta bilatu **Instalatu** **⋮** menuan. |
 | Ez dut ikonoa aurkitzen | Begiratu hasierako pantailaren azken orrian edo aplikazioen tiraderan. |
 | Ez zaizkit irakaslearen hitzak iristen | Ireki aplikazioa interneterekin eta itxaron minutu batzuk: Google-k denbora behar du orria eguneratzeko. Egiaztatu haien maila markatuta duzula. |
-| Joko bat grisez agertzen da | Aukeratutako mailetako edo gaiko hitzak falta dira: gehitu gehiago edo markatu beste maila bat. |
+| Joko bat grisez agertzen da | Aukeratutako mailetako edo gaiko hitzak falta dira: sakatu Gehitu maila bakoitzeko 10 hitz edo markatu beste maila bat. |
 | Nire mailakoa ez den hitz bat agertzen zait | Ez du mailarik. Bilatu «Mailarik gabekoak lehenik» ordenarekin eta editatu. |
 | Ez da Entzun botoia agertzen | Aukeratu ahots bat **Aurrerapena → Euskarazko ahotsa** atalean. |
 | Mugikorra aldatu dut edo datuak ezabatu ditut | Berrezarri zure azken kopia **Aurrerapena → Segurtasun-kopia** atalean. |
 | Forma edo itzulpen bat gaizki dago | Zuzendu **Editatu** botoiarekin, edo esan irakasleari bere orritik badator. |
+| Ez dut bertsio berriko ezer ikusten | Begiratu izenburuaren ondoko zenbakia. Azkena ez bada, itxi aplikazioa guztiz eta ireki interneterekin, bi aldiz behar izanez gero. |

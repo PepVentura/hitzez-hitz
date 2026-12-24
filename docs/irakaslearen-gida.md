@@ -2,7 +2,7 @@
 
 ## Zer da Hitzez hitz
 
-Hitzez hitz euskara errepasatzeko aplikazio bat da: hiztegia, kasuen eta aditzen esaldiak, eta nor-nori-nork taulak. Ikasleek mugikorrean edo ordenagailuan erabiltzen dute, eta hitzak behin eta berriz lantzen dituzte, barneratu arte.
+Hitzez hitz euskara errepasatzeko aplikazio bat da: hiztegia, kasuen eta aditzen esaldiak, osagarrien zentzua, deklinabide-taula, nor-nori-nork taulak eta orainalditik iraganerako bidea. Ikasleek mugikorrean edo ordenagailuan erabiltzen dute, eta hitzak behin eta berriz lantzen dituzte, barneratu arte.
 
 **Zure lana:** astero, Google-ko orri batean hitz eta esaldi berriak idaztea. Ikasleek aplikazioa interneterekin irekitzen duten hurrengo aldian jasoko dituzte, beren mailarekin. Ez duzu aplikazioa instalatu behar, ez kontu berririk sortu.
 
@@ -70,6 +70,20 @@ Aditz baten adibidea: `Atzo zinemara joan [nintzen].`, Verbos jokoan, erantzun o
 | oreka | equilibrio | B1 |  |  | sí |
 | Etxean \[nago\]. | Estoy en casa. | A1 | Verbos | naiz, dago, gaude | sí |
 | Niri txokolatea gustatzen \[zait\]. | Me gusta el chocolate. | A2 | Verbos | zaio, zaizkit, naiz | sí |
+
+## Aplikazioak berez dakarrena
+
+Zuk argitaratzen duzunaz gain, aplikazioak bere edukia dakar, A1etik B2ra. Oraindik ez du irakasle batek berrikusi, beraz Pepek asko eskertuko du zuk berrikusten baduzu.
+
+| Jokoa | Zer dakar | Non ikusi |
+| --- | --- | --- |
+| Hitzak | 160 hitz, 40 maila bakoitzeko | Hitzak → Gehitu maila bakoitzeko 10 hitz |
+| Kasuak | 78 deklinabide-esaldi eta 15 kasuen taula | Kasuak leihoa |
+| Aditzak | 48 esaldi | Aditzak leihoa eta Esaldiak → Aplikazioaren esaldiak |
+| Zentzua | 52 esaldi markatutako zatiak zer adierazten duen esateko eta 40 bukaera aukeratzeko, kategorien gida batekin | Zentzua leihoa |
+| Orainalditik iraganera | 40 esaldi eta beti errepikatzen diren arauak | Taulak leihoa |
+
+Garrantzitsuena da erantzun faltsuetako bat ere zuzena ez izatea. Akatsen bat ikusten baduzu, esan Pepi. Zure esaldi batek lehentasuna izatea nahi baduzu, argitaratu orrian ohi bezala.
 
 ## Aplikazioa instalatzea, nahi izanez gero
 

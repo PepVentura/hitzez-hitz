@@ -4,7 +4,7 @@ Traducción al castellano de la [guía en euskera](irakaslearen-gida.md).
 
 ## Qué es Hitzez hitz
 
-Hitzez hitz es una aplicación para repasar euskera: vocabulario, frases de casos y verbos, y las tablas de nor-nori-nork. El alumnado la usa en el móvil o en el ordenador, y practica las palabras una y otra vez hasta interiorizarlas.
+Hitzez hitz es una aplicación para repasar euskera: vocabulario, frases de casos y verbos, el sentido de los complementos, la tabla de declinación, las tablas de nor-nori-nork y el paso del presente al pasado. El alumnado la usa en el móvil o en el ordenador, y practica las palabras una y otra vez hasta interiorizarlas.
 
 **Tu tarea:** cada semana, escribir palabras y frases nuevas en una hoja de Google. El alumnado las recibirá, con su nivel, la próxima vez que abra la aplicación con internet. No tienes que instalar la aplicación ni crear ninguna cuenta nueva.
 
@@ -72,6 +72,20 @@ Ejemplo de verbo: `Atzo zinemara joan [nintzen].`, en el juego Verbos, con las r
 | oreka | equilibrio | B1 |  |  | sí |
 | Etxean \[nago\]. | Estoy en casa. | A1 | Verbos | naiz, dago, gaude | sí |
 | Niri txokolatea gustatzen \[zait\]. | Me gusta el chocolate. | A2 | Verbos | zaio, zaizkit, naiz | sí |
+
+## Lo que ya trae la aplicación
+
+Además de lo que tú publiques, la aplicación trae su propio contenido, de A1 a B2. Todavía no lo ha revisado ningún profesor, así que Pep agradecerá mucho que lo revises.
+
+| Juego | Qué trae | Dónde verlo |
+| --- | --- | --- |
+| Palabras | 160 palabras, 40 por nivel | Palabras → Añadir 10 palabras de cada nivel |
+| Casos | 78 frases de declinación y la tabla de los 15 casos | Ventana Casos |
+| Verbos | 48 frases | Ventana Verbos y Frases → Frases de la app |
+| Sentido | 52 frases para decir qué expresa la parte marcada y 40 para elegir la terminación, con una guía por categorías | Ventana Sentido |
+| Del presente al pasado | 40 frases y las reglas que siempre se repiten | Ventana Tablas |
+
+Lo más importante es que ninguna respuesta falsa sea también correcta. Si ves un error, díselo a Pep. Si quieres que una frase tuya tenga prioridad, publícala en la hoja como siempre.
 
 ## Instalar la aplicación, si quieres
 
