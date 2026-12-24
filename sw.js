@@ -1,5 +1,5 @@
 // Funcionamiento sin conexión. Si cambias la app, sube también este archivo con un número nuevo en VERSION.
-const VERSION = 'hitzez-v8';
+const VERSION = 'hitzez-v9';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
